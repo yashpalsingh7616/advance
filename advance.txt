@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apna Typing Master Pro — Online Typing Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RESET & PAGE VISIBILITY
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{overflow-x:hidden;}
+#landingPage{display:block;}
+#dashboardPage,#adminPage,#liveTestPage,#testPageWrap{display:none;}
+
+/* ============================================================
+   CSS VARIABLES
+   ============================================================ */
+:root{
+  --bg:#0a0a0f;--surface:#12121a;--border:#2a2a3e;
+  --accent:#f0a500;--accent2:#e05a00;--text:#e8e8f0;--muted:#6b6b8a;
+}
+
+/* ============================================================
+   LANDING PAGE
+   ============================================================ */
+#landingPage{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+.lp-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 40px;border-bottom:1px solid var(--border);
+  background:#0a0a0f;position:sticky;top:0;z-index:200;
+}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.logo span{color:var(--accent);}
+.lp-nav{display:flex;gap:8px;align-items:center;}
+.lp-nav a{color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:8px;transition:all .2s;font-size:14px;}
+.lp-nav a:hover{background:var(--surface);color:var(--text);}
+
+/* ── Admin Icon Button — always visible top-right ─── */
+.admin-icon-btn{
+  width:auto;height:36px;
+  background:linear-gradient(135deg,#1a0800,#3d1500);
+  border:1.5px solid var(--accent);
+  border-radius:8px;
+  color:var(--accent);font-size:13px;font-weight:700;
+  cursor:pointer;
+  display:flex;           /* always visible */
+  align-items:center;justify-content:center;
+  gap:6px;
+  padding:0 14px;
+  transition:all .2s;
+  flex-shrink:0;
+  position:relative;
+  letter-spacing:.3px;
+}
+.admin-icon-btn:hover{background:var(--accent);color:#000;transform:scale(1.04);}
+.admin-icon-btn .adm-tooltip{
+  display:none;position:absolute;bottom:-28px;left:50%;
+  transform:translateX(-50%);background:#333;color:#fff;
+  font-size:10px;padding:3px 8px;border-radius:4px;white-space:nowrap;
+  font-family:'DM Sans',sans-serif;
+}
+.admin-icon-btn:hover .adm-tooltip{display:block;}
+
+.lp-btn{padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-family:'DM Sans',sans-serif;font-size:14px;transition:all .2s;}
+.lp-btn-login{background:var(--surface);color:white;border:1px solid var(--border);}
+.lp-btn-login:hover{border-color:var(--accent);color:var(--accent);}
+.lp-btn-start{background:linear-gradient(135deg,var(--accent),var(--accent2));color:black;}
+.lp-btn-start:hover{opacity:.9;transform:translateY(-1px);}
+.user-badge{display:none;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);padding:6px 14px;border-radius:100px;font-size:13px;}
+.user-badge.visible{display:flex;}
+.user-dot{width:7px;height:7px;background:#4ade80;border-radius:50%;}
+.btn-logout-lp{background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;font-family:'DM Sans';}
+.btn-logout-lp:hover{color:var(--accent);}
+
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(240,165,0,0.12),transparent 70%);padding:40px;}
+.badge{border:1px solid rgba(240,165,0,0.3);color:var(--accent);padding:6px 16px;border-radius:100px;margin-bottom:28px;font-size:13px;}
+.hero h1{font-family:'Syne';font-size:66px;font-weight:800;line-height:1.08;max-width:860px;}
+.highlight{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{color:var(--muted);margin-top:18px;font-size:17px;max-width:580px;line-height:1.6;}
+.hero-buttons{margin-top:28px;display:flex;gap:12px;}
+.btn-primary-lp{padding:13px 26px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:black;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:15px;transition:all .2s;}
+.btn-primary-lp:hover{opacity:.9;transform:translateY(-2px);}
+.btn-secondary-lp{padding:13px 26px;border:1px solid var(--border);border-radius:10px;background:transparent;color:white;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:15px;transition:all .2s;}
+.btn-secondary-lp:hover{border-color:var(--accent);color:var(--accent);}
+
+.lp-stats{display:flex;justify-content:center;gap:56px;padding:36px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface);}
+.stat-num{font-family:'Syne';font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-label{color:var(--muted);font-size:13px;margin-top:3px;}
+
+.features{padding:70px 40px;max-width:1080px;margin:auto;}
+.features-title{text-align:center;font-size:32px;font-family:'Syne';font-weight:800;margin-bottom:8px;}
+.features-sub{text-align:center;color:var(--muted);margin-bottom:44px;font-size:15px;}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;}
+.feat-card{background:var(--surface);padding:26px;border-radius:14px;border:1px solid var(--border);transition:all .2s;}
+.feat-card:hover{border-color:rgba(240,165,0,0.4);transform:translateY(-3px);}
+.feat-card-icon{font-size:1.8rem;margin-bottom:12px;}
+.feat-card h3{margin-bottom:8px;font-family:'Syne';font-weight:700;}
+.feat-card p{color:var(--muted);line-height:1.6;font-size:14px;}
+
+.lp-footer{border-top:1px solid var(--border);padding:28px 40px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;}
+.lp-footer a{color:var(--muted);text-decoration:none;margin-left:18px;}
+.lp-footer a:hover{color:var(--accent);}
+
+/* ============================================================
+   AUTH MODAL
+   ============================================================ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.82);backdrop-filter:blur(6px);z-index:3000;display:none;align-items:center;justify-content:center;}
+.modal-overlay.active{display:flex;}
+.modal-box-auth{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:38px;width:100%;max-width:410px;position:relative;animation:slideUp .3s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.modal-close-btn{position:absolute;top:14px;right:18px;background:none;border:none;color:var(--muted);font-size:1.3rem;cursor:pointer;}
+.modal-close-btn:hover{color:white;}
+.modal-title{font-family:'Syne';font-weight:800;font-size:1.5rem;margin-bottom:5px;color:var(--text);}
+.modal-sub{color:var(--muted);font-size:13px;margin-bottom:24px;}
+.auth-tabs{display:flex;margin-bottom:24px;background:var(--bg);border-radius:10px;padding:4px;}
+.auth-tab{flex:1;padding:9px;border:none;background:none;color:var(--muted);border-radius:8px;cursor:pointer;font-family:'DM Sans';font-weight:600;font-size:14px;transition:all .2s;}
+.auth-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:black;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:500;}
+.field input,.field select{width:100%;padding:11px 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans';font-size:14px;outline:none;transition:border .2s;}
+.field input:focus,.field select:focus{border-color:var(--accent);}
+.field select option{background:var(--bg);}
+.btn-submit-auth{width:100%;padding:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:black;border:none;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;font-family:'DM Sans';margin-top:4px;}
+.btn-submit-auth:hover{opacity:.9;}
+.error-msg{color:#ff6b6b;font-size:12px;margin-top:8px;display:none;}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+#dashboardPage{font-family:'Noto Sans',Arial,sans-serif;background:#e8e8e8;font-size:13px;color:#222;min-height:100vh;}
+.topbar{background:linear-gradient(90deg,#1a5276,#2471a3);color:#fff;display:flex;align-items:stretch;height:42px;position:relative;}
+.topbar-new{background:#e74c3c;color:#fff;font-size:10px;font-weight:700;padding:3px 6px;position:absolute;top:5px;left:5px;border-radius:2px;text-transform:uppercase;}
+.topbar-title{flex:1;display:flex;align-items:center;padding-left:50px;font-size:16px;font-weight:700;}
+.topbar-subtitle{font-size:11px;color:#aad4f5;padding:0 12px;display:flex;align-items:center;max-width:420px;line-height:1.3;font-family:'Noto Sans Devanagari',sans-serif;}
+.topbar-right{display:flex;}
+.topbar-btn{background:#2980b9;color:#fff;border:none;padding:0 16px;font-size:13px;font-weight:600;cursor:pointer;border-left:1px solid rgba(255,255,255,0.15);font-family:'Noto Sans',sans-serif;transition:background .2s;}
+.topbar-btn:hover{background:#1a6fa3;}
+.topbar-btn.live-btn{background:linear-gradient(90deg,#c0392b,#e74c3c);}
+@keyframes pulseLive{0%,100%{opacity:1;}50%{opacity:.75;}}
+.topbar-btn.live-btn{animation:pulseLive 2s infinite;}
+.auth-strip{background:#f5f5f5;border-bottom:1px solid #ccc;padding:4px 10px;display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:12px;}
+.auth-btn-d{background:#2471a3;color:#fff;border:none;padding:3px 12px;border-radius:3px;cursor:pointer;font-size:12px;font-family:'Noto Sans',sans-serif;font-weight:600;}
+.auth-btn-d.orange{background:#e67e22;}
+.pro-banner{background:linear-gradient(90deg,#1a5276,#2471a3);color:#fff;padding:5px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;}
+.pro-btn{background:linear-gradient(90deg,#e67e22,#f0a500);color:#fff;border:none;padding:4px 14px;border-radius:3px;font-size:12px;font-weight:700;cursor:pointer;}
+.main-wrapper{display:flex;gap:8px;padding:8px;max-width:1280px;margin:0 auto;}
+.left-panel{flex:1;display:flex;flex-direction:column;gap:8px;}
+.right-panel{width:490px;display:flex;flex-direction:column;gap:8px;}
+.section-card{background:#fff;border:1px solid #ccc;border-radius:4px;overflow:hidden;}
+.section-header{color:#fff;padding:7px 14px;font-size:14px;font-weight:700;}
+.sh-blue{background:linear-gradient(90deg,#2471a3,#5dade2);}
+.sh-orange{background:linear-gradient(90deg,#e67e22,#f0a500);}
+.sh-green{background:linear-gradient(90deg,#1e8449,#27ae60);}
+.sh-red{background:linear-gradient(90deg,#c0392b,#e74c3c);}
+.section-body{padding:10px 14px;}
+.typing-grid{display:flex;gap:16px;flex-wrap:wrap;padding:5px 0;}
+.typing-item{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;}
+.typing-item:hover .icon-box{transform:scale(1.05);border-color:#e67e22;}
+.icon-box{width:66px;height:66px;background:linear-gradient(135deg,#e67e22,#f39c12);border-radius:6px;border:2px solid #d68910;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:all .15s;box-shadow:0 2px 4px rgba(0,0,0,0.15);}
+.icon-box .row{display:flex;gap:3px;}
+.key{background:#fff;border-radius:2px;font-weight:700;font-size:11px;color:#333;padding:2px 4px;min-width:17px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,0.2);}
+.key.h{font-family:'Noto Sans Devanagari',sans-serif;font-size:10px;color:#8b4513;}
+.key.accent{background:#e67e22;color:#fff;}
+.key.blue{background:#2471a3;color:#fff;}
+.typing-label{font-size:11px;font-weight:600;color:#333;text-align:center;}
+.exam-tabs{display:flex;gap:14px;padding:10px 14px;flex-wrap:wrap;align-items:flex-start;}
+.exam-badge-wrap{display:flex;flex-direction:column;align-items:center;cursor:pointer;}
+.exam-badge{width:70px;height:70px;border-radius:50%;border:2px solid #c0392b;display:flex;align-items:center;justify-content:center;transition:all .15s;background:#fff;}
+.exam-badge:hover{transform:scale(1.06);box-shadow:0 3px 10px rgba(0,0,0,0.15);}
+.stamp{width:58px;height:58px;background:radial-gradient(circle,#c0392b,#7b241c);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:8px;font-weight:700;text-align:center;line-height:1.2;text-transform:uppercase;border:2px solid #f1948a;}
+.exam-label{font-size:10px;text-align:center;color:#333;font-weight:600;margin-top:4px;max-width:78px;line-height:1.3;}
+.exam-note{font-size:11px;color:#555;padding:5px 14px 10px;line-height:1.5;border-left:3px solid #e67e22;margin:3px 14px 10px;background:#fffaf5;}
+.exam-note b{color:#c0392b;}
+.exam-group-label{font-size:11px;font-weight:700;color:#fff;background:#7d6608;padding:3px 10px;margin:2px 14px 6px;border-radius:3px;display:inline-block;}
+.exam-row{display:flex;gap:10px;padding:0 14px 10px;flex-wrap:wrap;}
+.exam-item{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;width:76px;}
+.exam-item:hover .exam-logo{transform:scale(1.08);}
+.exam-logo{width:56px;height:56px;border-radius:50%;border:2px solid #c0392b;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#c0392b;text-align:center;transition:all .15s;box-shadow:0 2px 6px rgba(0,0,0,0.1);background:linear-gradient(135deg,#fde8e8,#fce4d6);line-height:1.3;}
+.exam-item-label{font-size:10px;font-weight:600;color:#333;text-align:center;line-height:1.3;}
+.dash-footer{text-align:center;padding:7px;font-size:11px;color:#888;background:#f5f5f5;border-top:1px solid #ddd;}
+
+/* ============================================================
+   DASHBOARD MODALS
+   ============================================================ */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.52);z-index:2000;align-items:center;justify-content:center;}
+.modal-bg.open{display:flex;}
+.modal-box-d{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.modal-hdr{background:linear-gradient(90deg,#1a5276,#2471a3);color:#fff;padding:10px 16px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:space-between;}
+.modal-close-d{background:rgba(255,255,255,0.2);border:none;color:#fff;width:24px;height:24px;border-radius:3px;cursor:pointer;font-size:14px;font-weight:700;}
+.res-title{background:#f8f9fa;border-bottom:1px solid #ddd;padding:8px 16px;font-size:16px;font-weight:700;color:#2471a3;}
+.res-tabs{display:flex;border-bottom:1px solid #ddd;background:#f0f0f0;overflow-x:auto;}
+.res-tab{padding:7px 12px;font-size:11px;font-weight:600;cursor:pointer;border:none;background:transparent;color:#555;border-right:1px solid #ddd;white-space:nowrap;}
+.res-tab.active{background:#2471a3;color:#fff;}
+.res-body{padding:14px 16px;}
+.res-row{display:flex;gap:18px;margin-bottom:8px;font-size:12px;flex-wrap:wrap;}
+.rk{color:#555;}.rv{font-weight:700;}
+.res-method{font-size:12px;font-weight:700;color:#1a5276;background:#eaf2ff;padding:5px 10px;margin:10px -16px 8px;padding-left:16px;}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+.res-cell{font-size:12px;}
+.res-footer{display:flex;justify-content:space-between;padding:10px 16px;border-top:1px solid #ddd;background:#f8f9fa;}
+.res-btn{padding:6px 18px;border-radius:3px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid #ccc;background:#fff;color:#333;}
+.res-btn.next{background:#2471a3;color:#fff;border-color:#2471a3;}
+/* Payment modal */
+.pay-input{width:100%;padding:9px 12px;border:1.5px solid #ddd;border-radius:6px;font-size:13px;margin-bottom:10px;outline:none;font-family:'Noto Sans',sans-serif;transition:border .2s;}
+.pay-input:focus{border-color:#2471a3;}
+.pay-submit{width:100%;padding:12px;background:linear-gradient(90deg,#e67e22,#f0a500);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px;}
+.sub-plans{display:flex;gap:12px;padding:14px;}
+.sub-plan{flex:1;border:2px solid #ddd;border-radius:10px;padding:14px;cursor:pointer;transition:all .2s;text-align:center;position:relative;}
+.sub-plan:hover{border-color:#2471a3;transform:translateY(-2px);}
+.sub-plan.selected{border-color:#2471a3;background:linear-gradient(135deg,#eaf2ff,#d6eaf8);}
+.sp-name{font-weight:700;font-size:13px;color:#1a5276;}
+.sp-price{font-size:26px;font-weight:800;color:#e67e22;margin:5px 0 2px;}
+.sp-price span{font-size:13px;font-weight:400;color:#888;}
+.sp-save{font-size:11px;color:#666;margin-bottom:3px;}
+.sp-badge{display:inline-block;background:linear-gradient(90deg,#27ae60,#2ecc71);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:4px;}
+.sub-feat{padding:0 14px 12px;}
+.sub-feat h4{font-size:13px;margin-bottom:8px;color:#1a5276;font-weight:700;}
+.feat-item-d{font-size:12px;padding:5px 0 5px 20px;border-bottom:1px solid #f0f0f0;position:relative;color:#333;}
+.feat-item-d::before{content:'✓';color:#27ae60;font-weight:700;position:absolute;left:0;}
+.pay-section{padding:12px 14px;background:#f8f9fa;border-top:2px solid #eee;}
+.pay-section h4{font-size:13px;margin-bottom:10px;color:#1a5276;font-weight:700;}
+.pay-method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.pay-method-btn{padding:9px 5px;border:2px solid #ddd;border-radius:8px;text-align:center;cursor:pointer;background:#fff;font-size:11px;font-weight:700;color:#555;transition:all .2s;}
+.pay-method-btn.active{border-color:#2471a3;background:#eaf2ff;color:#2471a3;}
+.pay-method-btn .pm-icon{font-size:18px;display:block;margin-bottom:2px;}
+.pay-secure{font-size:10px;color:#aaa;text-align:center;margin-top:8px;}
+.pay-total-row{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #ddd;border-radius:8px;padding:9px 12px;margin-bottom:8px;}
+.pay-total-label{font-size:12px;color:#555;}
+.pay-total-amt{font-size:17px;font-weight:800;color:#e67e22;}
+.gst-note{font-size:10px;color:#888;text-align:right;}
+.success-box{text-align:center;padding:36px 22px;}
+.success-box .tick{font-size:64px;animation:popIn .4s ease;}
+@keyframes popIn{from{transform:scale(0);}to{transform:scale(1);}}
+.success-box h2{color:#27ae60;font-size:22px;margin:12px 0 5px;font-weight:800;}
+.success-box p{color:#555;font-size:13px;margin-bottom:14px;}
+.success-details{background:linear-gradient(135deg,#f8f9fa,#eaf2ff);border-radius:10px;padding:14px;margin:14px 18px;text-align:left;font-size:12px;border:1px solid #ddd;}
+.success-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #e9ecef;}
+.success-row:last-child{border-bottom:none;font-weight:700;color:#1a5276;}
+
+/* ============================================================
+   TEST PAGE
+   ============================================================ */
+#testPageWrap{font-family:'Noto Sans',Arial,sans-serif;}
+.test-topbar-main{background:linear-gradient(90deg,#1a5276,#2471a3);color:#fff;display:flex;align-items:stretch;height:38px;}
+.test-topbar-title{flex:1;display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:700;}
+.test-topbar-right{display:flex;}
+.test-topbar-btn{background:#2980b9;color:#fff;border:none;padding:0 16px;font-size:12px;font-weight:600;cursor:pointer;border-left:1px solid rgba(255,255,255,0.15);}
+.test-topbar-btn:hover{background:#1a6fa3;}
+.test-container{display:flex;height:calc(100vh - 38px);overflow:hidden;}
+.test-main{flex:1;display:flex;flex-direction:column;background:#f0f0f0;overflow:hidden;}
+.test-bar{background:#d5d8dc;border-bottom:1px solid #bbb;display:flex;align-items:center;padding:5px 10px;gap:8px;}
+.test-mode-btn{background:#2471a3;color:#fff;border:none;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;border-radius:3px;}
+.test-ex-label{font-size:12px;color:#555;flex:1;text-align:center;}
+.passage-display{background:#fff;border:2px solid #9e9e9e;margin:8px;padding:12px 14px;height:226px;overflow-y:auto;overflow-x:hidden;font-size:16px;line-height:2.5;position:relative;color:#222;letter-spacing:.2px;transition:font-size .2s;word-break:normal;overflow-wrap:normal;white-space:normal;}
+.passage-display .pw{display:inline;white-space:nowrap;line-height:inherit;}
+.passage-display.hindi-text{font-family:'Noto Sans Devanagari',Arial,sans-serif;font-size:17px;line-height:2.8;}
+.ch-typed{color:#27ae60;}
+.ch-error{color:#e74c3c;background:#fde8e8;border-radius:1px;}
+.ch-current{background:#f0a500;border-radius:2px;color:#000;}
+.control-bar{background:#7986cb;display:flex;align-items:center;padding:6px 10px;gap:8px;flex-wrap:wrap;}
+.ctrl-select{padding:4px 8px;border:1px solid #9fa8da;border-radius:3px;background:#fff;font-size:12px;cursor:pointer;outline:none;}
+.ctrl-nav{background:#5c6bc0;color:#fff;border:1px solid #9fa8da;padding:4px 8px;border-radius:3px;cursor:pointer;font-size:13px;font-weight:700;}
+.ctrl-timer{background:#fff;color:#c0392b;font-size:16px;font-weight:700;padding:2px 10px;border-radius:3px;min-width:60px;text-align:center;font-family:'Courier New',monospace;}
+.ctrl-start{background:#27ae60;color:#fff;border:none;padding:5px 12px;border-radius:3px;font-size:12px;font-weight:700;cursor:pointer;}
+.ctrl-stop{background:#e74c3c;color:#fff;border:none;padding:5px 12px;border-radius:3px;font-size:12px;font-weight:700;cursor:pointer;}
+.ctrl-reset{background:#fff;color:#333;border:1px solid #9fa8da;padding:4px 10px;border-radius:3px;font-size:12px;cursor:pointer;}
+.ctrl-wpm{margin-left:auto;color:#fff;font-size:12px;font-weight:600;background:rgba(0,0,0,0.2);padding:3px 10px;border-radius:3px;}
+.type-area{width:100%;background:#c5cae9;border:none;border-top:2px solid #7986cb;flex:1;padding:12px 14px;font-size:15px;font-family:'Noto Sans',Arial,sans-serif;resize:none;outline:none;color:#1a1a6e;min-height:130px;}
+.type-area:disabled{background:#ddd;cursor:not-allowed;color:#888;}
+.test-sidebar{width:226px;background:#fff;border-left:1px solid #ccc;overflow-y:auto;padding:10px 12px;}
+.sb-title{font-size:12px;font-weight:700;color:#1a5276;border-bottom:1px solid #ddd;padding-bottom:4px;margin-bottom:7px;margin-top:10px;}
+.sb-title:first-child{margin-top:0;}
+.sb-opt{display:flex;align-items:flex-start;gap:6px;margin-bottom:5px;font-size:12px;cursor:pointer;line-height:1.4;}
+.sb-opt input{margin-top:2px;}
+.sb-input{width:100%;padding:4px 8px;border:1px solid #ccc;border-radius:3px;font-size:12px;}
+.sb-hint{font-size:10px;color:#888;margin-top:2px;}
+.help-btn{width:100%;padding:6px;background:#2471a3;color:#fff;border:none;border-radius:3px;font-size:12px;font-weight:600;cursor:pointer;margin-top:8px;}
+
+/* ============================================================
+   LIVE TEST PAGE  (Image-1 exact layout)
+   ============================================================ */
+#liveTestPage{
+  font-family:'Noto Sans',Arial,sans-serif;
+  background:#f4f4f4;
+  min-height:100vh;
+  font-size:13px;
+  color:#222;
+  display:flex;
+  flex-direction:column;
+}
+/* Top header bar */
+.lt-header{
+  background:#fff;border-bottom:2px solid #e0e0e0;
+  padding:0 18px;height:50px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;gap:10px;
+}
+.lt-logo-badge{
+  display:flex;align-items:center;gap:6px;
+  background:#e74c3c;color:#fff;
+  font-size:11px;font-weight:700;
+  padding:5px 12px;border-radius:4px;
+  flex-shrink:0;
+}
+.lt-logo-dot{width:8px;height:8px;background:#fff;border-radius:50%;animation:pulseLive 1s infinite;display:inline-block;}
+.lt-title{
+  font-size:22px;font-weight:800;color:#27ae60;
+  font-family:'DM Sans',sans-serif;
+  flex-shrink:0;
+}
+.lt-telegram{font-size:12px;color:#555;flex:1;text-align:center;}
+.lt-telegram a{color:#2471a3;font-weight:600;}
+.lt-user-area{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.lt-username{font-size:13px;font-weight:700;color:#333;}
+.lt-btn-sm{padding:4px 14px;border:1px solid #ccc;border-radius:4px;font-size:12px;cursor:pointer;background:#f5f5f5;font-family:'Noto Sans',sans-serif;}
+.lt-btn-back{background:#2471a3;color:#fff;border-color:#2471a3;font-weight:600;}
+
+/* Two-column layout */
+.lt-body{display:flex;flex:1;min-height:0;overflow:hidden;}
+
+/* LEFT — Upcoming */
+.lt-left{flex:1;border-right:2px solid #ddd;display:flex;flex-direction:column;overflow:hidden;}
+.lt-panel-hdr{
+  background:#fff3e0;border-bottom:1px solid #ddd;
+  padding:9px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.lt-panel-hdr-title{font-size:14px;font-weight:700;color:#333;}
+.lt-refresh-btn{padding:4px 14px;background:#fff;border:1px solid #bbb;border-radius:4px;font-size:12px;cursor:pointer;font-family:'Noto Sans',sans-serif;}
+.lt-filter-bar{
+  background:#fff;border-bottom:1px solid #ddd;
+  padding:7px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;
+}
+.lt-filter-bar label{font-size:12px;color:#555;font-weight:600;}
+.lt-filter-sel{padding:4px 10px;border:1px solid #ccc;border-radius:3px;font-size:12px;outline:none;background:#fff;}
+.lt-list{flex:1;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:6px;}
+
+/* TODAY label */
+.lt-day-label{
+  display:inline-block;background:#27ae60;color:#fff;
+  font-size:11px;font-weight:700;padding:3px 12px;border-radius:3px;
+  margin-bottom:4px;
+}
+
+/* Each test card */
+.lt-test-card{
+  background:#fff;border:1px solid #ddd;border-radius:4px;
+  padding:9px 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  transition:box-shadow .15s;
+}
+.lt-test-card:hover{box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+.lt-test-info{flex:1;}
+.lt-test-row1{display:flex;align-items:center;gap:10px;margin-bottom:3px;flex-wrap:wrap;}
+.lt-today-tag{color:#27ae60;font-weight:700;font-size:12px;}
+.lt-exam-name{font-weight:700;font-size:12px;color:#333;}
+.lt-lang-tag{font-size:12px;color:#333;}
+.lt-free-badge{
+  display:inline-block;background:#27ae60;color:#fff;
+  font-size:10px;font-weight:700;padding:1px 7px;border-radius:3px;
+}
+.lt-duration{font-size:12px;color:#555;font-weight:600;}
+.lt-test-row2{font-size:11px;color:#777;margin-bottom:2px;}
+.lt-test-row3{font-size:11px;color:#999;}
+.lt-take-btn{
+  background:#6f42c1;color:#fff;border:none;
+  padding:7px 18px;border-radius:4px;font-size:12px;
+  font-weight:700;cursor:pointer;font-family:'Noto Sans',sans-serif;
+  white-space:nowrap;transition:background .2s;flex-shrink:0;
+}
+.lt-take-btn:hover{background:#5a32a3;}
+
+/* RIGHT — Results panels */
+.lt-right{width:560px;display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;}
+.lt-results-panel{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.lt-results-panel+.lt-results-panel{border-top:2px solid #ddd;}
+.lt-show-bar{display:flex;align-items:center;gap:6px;font-size:12px;color:#555;}
+.lt-show-sel{padding:3px 8px;border:1px solid #ccc;border-radius:3px;font-size:12px;outline:none;}
+.lt-results-list{flex:1;overflow-y:auto;padding:6px 10px;display:flex;flex-direction:column;gap:6px;}
+
+/* Result card */
+.lt-res-card{
+  background:#fff;border:1px solid #ddd;border-radius:4px;
+  padding:10px 12px;
+}
+.lt-res-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;flex-wrap:wrap;gap:4px;}
+.lt-res-date{font-size:12px;color:#27ae60;font-weight:700;}
+.lt-res-exam{font-size:12px;font-weight:700;color:#333;}
+.lt-res-lang{font-size:11px;color:#555;}
+.lt-res-testid{font-size:11px;color:#888;}
+.lt-res-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-size:12px;margin-bottom:6px;}
+.lt-res-key{color:#555;}
+.lt-res-val{font-weight:600;}
+.lt-res-pass{color:#27ae60;font-weight:700;}
+.lt-res-fail{color:#e74c3c;font-weight:700;}
+.lt-view-btn{float:right;background:#6f42c1;color:#fff;border:none;padding:5px 14px;border-radius:3px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Noto Sans',sans-serif;}
+.lt-view-btn:hover{background:#5a32a3;}
+.lt-view-btn.grey{background:#999;}
+
+/* Unattempted card */
+.lt-unattempted-card{
+  background:#fff;border:1px solid #ddd;border-radius:4px;
+  padding:9px 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.lt-un-info{flex:1;}
+.lt-un-row1{display:flex;align-items:center;gap:10px;margin-bottom:2px;flex-wrap:wrap;}
+.lt-un-today{color:#27ae60;font-weight:700;font-size:12px;}
+.lt-un-exam{font-size:12px;font-weight:700;color:#333;}
+.lt-un-lang{font-size:12px;color:#555;}
+.lt-un-row2{font-size:11px;color:#888;}
+
+/* Empty state */
+.lt-empty{text-align:center;padding:32px 16px;color:#aaa;font-size:13px;}
+
+/* ============================================================
+   ADMIN PAGE
+   ============================================================ */
+#adminPage{font-family:'DM Sans',sans-serif;background:#0a0a0f;min-height:100vh;color:#e8e8f0;}
+.adm-topbar{background:linear-gradient(90deg,#1a0a00,#3d1f00);border-bottom:2px solid #f0a50033;padding:0 28px;height:54px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.adm-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:#f0a500;display:flex;align-items:center;gap:8px;}
+.adm-topbar-right{display:flex;gap:10px;align-items:center;}
+.adm-topbar-info{font-size:12px;color:#6b6b8a;}
+.adm-back-btn{padding:7px 16px;background:transparent;border:1.5px solid #2a2a3e;border-radius:8px;color:#e8e8f0;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;}
+.adm-back-btn:hover{border-color:#f0a500;color:#f0a500;}
+.adm-save-btn{padding:7px 18px;background:linear-gradient(135deg,#f0a500,#e05a00);border:none;border-radius:8px;color:#000;font-size:12px;font-weight:700;cursor:pointer;}
+.adm-tabs{display:flex;background:#0a0a0f;border-bottom:1px solid #2a2a3e;padding:0 28px;overflow-x:auto;}
+.adm-tab{padding:13px 20px;border:none;background:transparent;color:#6b6b8a;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:6px;}
+.adm-tab:hover{color:#e8e8f0;}
+.adm-tab.active{color:#f0a500;border-bottom-color:#f0a500;}
+.adm-tab .tab-count{background:rgba(240,165,0,0.15);color:#f0a500;font-size:10px;font-weight:700;padding:2px 7px;border-radius:100px;}
+.adm-tab .tab-count.live{background:rgba(231,76,60,0.15);color:#e74c3c;}
+.adm-content{padding:24px 28px;max-width:1060px;margin:0 auto;}
+.adm-section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.adm-section-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:#e8e8f0;display:flex;align-items:center;gap:8px;}
+.adm-live-badge{background:rgba(231,76,60,0.15);border:1px solid #e74c3c55;color:#e74c3c;padding:3px 12px;border-radius:100px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:5px;}
+.adm-live-dot{width:6px;height:6px;background:#e74c3c;border-radius:50%;animation:pulseLive 1s infinite;}
+.adm-free-badge{background:rgba(39,174,96,0.15);border:1px solid #27ae6055;color:#27ae60;padding:3px 12px;border-radius:100px;font-size:11px;font-weight:700;}
+.adm-count-badge{background:rgba(240,165,0,0.15);border:1px solid #f0a50033;color:#f0a500;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;}
+.adm-add-card{background:#12121a;border:2px dashed #2a2a3e;border-radius:14px;padding:20px;margin-bottom:22px;transition:border .2s;}
+.adm-add-card:focus-within{border-color:#f0a50055;}
+.adm-add-card-title{font-size:13px;font-weight:700;color:#f0a500;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.adm-textarea{width:100%;background:#0a0a0f;border:1.5px solid #2a2a3e;border-radius:10px;color:#e8e8f0;padding:12px;font-size:13px;line-height:1.8;resize:vertical;min-height:100px;outline:none;font-family:'DM Sans',sans-serif;transition:border .2s;}
+.adm-textarea:focus{border-color:#f0a500;}
+.adm-textarea.hindi{font-family:'Noto Sans Devanagari',sans-serif;font-size:15px;}
+.adm-textarea-meta{display:flex;justify-content:space-between;align-items:center;margin-top:7px;}
+.adm-char-info{font-size:11px;color:#6b6b8a;}
+.adm-add-btn{padding:10px 24px;background:linear-gradient(135deg,#f0a500,#e05a00);border:none;border-radius:8px;color:#000;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.adm-add-btn:hover{opacity:.9;}
+.adm-hint{font-size:12px;color:#6b6b8a;}
+.adm-passage-list{display:flex;flex-direction:column;gap:10px;}
+.adm-p-card{background:#12121a;border:1px solid #2a2a3e;border-radius:12px;overflow:hidden;transition:border .2s;}
+.adm-p-card:hover{border-color:#f0a50033;}
+.adm-p-card.is-live{border-left:3px solid #e74c3c;}
+.adm-p-card.is-normal{border-left:3px solid #27ae60;}
+.adm-p-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#0d0d15;border-bottom:1px solid #2a2a3e;}
+.adm-p-meta{display:flex;align-items:center;gap:8px;font-size:12px;}
+.adm-p-num{color:#6b6b8a;font-weight:700;}
+.adm-tag{display:inline-block;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:700;}
+.adm-tag-live{background:rgba(231,76,60,0.2);color:#e74c3c;border:1px solid #e74c3c44;}
+.adm-tag-normal{background:rgba(39,174,96,0.2);color:#27ae60;border:1px solid #27ae6044;}
+.adm-tag-hindi{background:rgba(241,196,15,0.2);color:#f1c40f;border:1px solid #f1c40f44;}
+.adm-tag-eng{background:rgba(52,152,219,0.2);color:#3498db;border:1px solid #3498db44;}
+.adm-tag-num{background:rgba(155,89,182,0.2);color:#9b59b6;border:1px solid #9b59b644;}
+.adm-p-words{font-size:11px;color:#6b6b8a;}
+.adm-p-actions{display:flex;gap:6px;}
+.adm-btn-sm{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;border:none;transition:all .2s;}
+.adm-btn-edit{background:rgba(52,152,219,0.15);color:#3498db;border:1px solid #3498db44;}
+.adm-btn-edit:hover{background:#3498db;color:#fff;}
+.adm-btn-del{background:rgba(231,76,60,0.15);color:#e74c3c;border:1px solid #e74c3c44;}
+.adm-btn-del:hover{background:#e74c3c;color:#fff;}
+.adm-btn-up{background:rgba(39,174,96,0.15);color:#27ae60;border:1px solid #27ae6044;}
+.adm-btn-up:hover{background:#27ae60;color:#fff;}
+.adm-p-body{padding:12px 14px;}
+.adm-p-text{font-size:13px;color:#c8c8d8;line-height:1.8;background:#0a0a0f;padding:10px;border-radius:8px;}
+.adm-p-text.hindi{font-family:'Noto Sans Devanagari',sans-serif;font-size:15px;}
+.adm-edit-area{width:100%;background:#0a0a0f;border:1.5px solid #f0a500;border-radius:8px;color:#e8e8f0;padding:10px;font-size:13px;line-height:1.8;resize:vertical;min-height:80px;outline:none;font-family:'DM Sans',sans-serif;}
+.adm-edit-area.hindi{font-family:'Noto Sans Devanagari',sans-serif;font-size:15px;}
+.adm-edit-actions{display:flex;gap:8px;margin-top:6px;}
+.adm-btn-save{padding:6px 16px;background:linear-gradient(135deg,#f0a500,#e05a00);border:none;border-radius:6px;color:#000;font-size:12px;font-weight:700;cursor:pointer;}
+.adm-btn-cancel{padding:6px 12px;background:#2a2a3e;border:none;border-radius:6px;color:#e8e8f0;font-size:12px;cursor:pointer;}
+.adm-empty{text-align:center;padding:40px 20px;color:#6b6b8a;}
+.adm-empty-icon{font-size:36px;margin-bottom:10px;}
+/* Admin login gate */
+.adm-login-gate{display:flex;align-items:center;justify-content:center;min-height:80vh;}
+.adm-login-box{background:#12121a;border:1px solid #2a2a3e;border-radius:20px;padding:38px;width:390px;max-width:95vw;text-align:center;}
+.adm-login-icon{font-size:48px;margin-bottom:14px;}
+.adm-login-title{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:#f0a500;margin-bottom:5px;}
+.adm-login-sub{font-size:13px;color:#6b6b8a;margin-bottom:24px;}
+.adm-field{margin-bottom:14px;text-align:left;}
+.adm-field label{display:block;font-size:12px;color:#6b6b8a;margin-bottom:5px;}
+.adm-field input{width:100%;padding:11px 14px;background:#0a0a0f;border:1.5px solid #2a2a3e;border-radius:10px;color:#e8e8f0;font-family:'DM Sans';font-size:14px;outline:none;transition:border .2s;}
+.adm-field input:focus{border-color:#f0a500;}
+.adm-login-btn{width:100%;padding:12px;background:linear-gradient(135deg,#f0a500,#e05a00);border:none;border-radius:10px;color:#000;font-weight:700;font-size:15px;cursor:pointer;font-family:'DM Sans';}
+.adm-login-err{color:#e74c3c;font-size:12px;margin-top:10px;display:none;}
+/* Toast */
+.adm-toast{position:fixed;bottom:22px;right:22px;background:#12121a;border:1px solid #2a2a3e;border-radius:10px;padding:11px 18px;font-size:13px;color:#e8e8f0;z-index:9999;display:none;animation:slideUp .3s ease;}
+.adm-toast.show{display:block;}
+.adm-toast.success{border-color:#27ae6055;color:#27ae60;}
+.adm-toast.error{border-color:#e74c3c55;color:#e74c3c;}
+</style>
+</head>
+<body>
+
+<!-- =====================================================
+     LANDING PAGE
+     ===================================================== -->
+<div id="landingPage">
+  <header class="lp-header">
+    <div class="logo" onclick="window.scrollTo(0,0)">
+      <div class="logo-icon">⌨</div>
+      Apna Typing <span>Master</span> Pro
+    </div>
+    <nav class="lp-nav">
+      <a href="#">Home</a>
+      <a href="#">Pricing</a>
+      <a href="#">Features</a>
+      <div class="user-badge" id="userBadge">
+        <span class="user-dot"></span>
+        <span id="userNameDisplay">User</span>
+        <button class="btn-logout-lp" onclick="doLogout()">Logout</button>
+      </div>
+      <!-- ★ ADMIN BUTTON — always visible top-right ★ -->
+      <button class="admin-icon-btn" id="adminNavBtn" onclick="openAdminPage()" title="Admin Panel">
+        ⚙️ Admin
+        <span class="adm-tooltip">Admin Panel — Add/Edit Passages</span>
+      </button>
+      <button class="lp-btn lp-btn-login" id="headerLoginBtn" onclick="openAuthModal('login')">Log In</button>
+      <button class="lp-btn lp-btn-start" id="headerStartBtn" onclick="openAuthModal('signup')">Get Started →</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="badge">🏆 INDIA'S #1 TYPING PRACTICE PLATFORM</div>
+    <h1>Master Typing.<br>Pass Every <span class="highlight">Government Exam.</span></h1>
+    <p>Practice English & Hindi typing for SSC, RRB, High Court, UPSC and more. Real exam patterns, live timers, detailed reports.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary-lp" onclick="openAuthModal('signup')">Start Free Practice →</button>
+      <button class="btn-secondary-lp" onclick="openAuthModal('login')">Log In</button>
+    </div>
+  </section>
+
+  <div class="lp-stats">
+    <div><div class="stat-num">2.4L+</div><div class="stat-label">Registered Users</div></div>
+    <div><div class="stat-num">500+</div><div class="stat-label">Practice Passages</div></div>
+    <div><div class="stat-num">18+</div><div class="stat-label">Exam Patterns</div></div>
+    <div><div class="stat-num">98%</div><div class="stat-label">Success Rate</div></div>
+  </div>
+
+  <section class="features">
+    <div class="features-title">Everything You Need to Qualify</div>
+    <div class="features-sub">Built specifically for Indian government exam aspirants</div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-card-icon">📝</div><h3>Real Exam Passages</h3><p>Practice with passages from actual SSC CGL, RRB NTPC, High Court, and UPSC exams. 500+ exercises available.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">🌐</div><h3>English & Hindi</h3><p>Full support for English typing and Hindi typing in KrutiDev, DevLys, and Mangal Unicode fonts.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">📊</div><h3>Detailed Analysis</h3><p>Get WPM, accuracy, backspace count, net/gross speed — exactly the way your exam will calculate it.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">🏆</div><h3>Exam Mode</h3><p>Simulate real exam conditions with strict timer, no corrections, and official evaluation criteria.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">🔴</div><h3>Live Tests — Free!</h3><p>Participate in scheduled live typing tests with results & rankings. Free for all registered users.</p></div>
+      <div class="feat-card"><div class="feat-card-icon">📱</div><h3>Mobile Friendly</h3><p>Practice on any device. Sync progress seamlessly across all your devices.</p></div>
+    </div>
+  </section>
+
+  <footer class="lp-footer">
+    <div>© 2026 Apna Typing Master Pro · Made with ❤️ for India's exam aspirants</div>
+    <div>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Contact Us</a>
+    </div>
+  </footer>
+</div>
+
+<!-- =====================================================
+     AUTH MODAL
+     ===================================================== -->
+<div class="modal-overlay" id="authModal" onclick="handleAuthOverlay(event)">
+  <div class="modal-box-auth">
+    <button class="modal-close-btn" onclick="closeAuthModal()">✕</button>
+    <div class="modal-title" id="authTitle">Welcome Back 👋</div>
+    <div class="modal-sub" id="authSub">Apna account access karein</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Log In</button>
+      <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button>
+    </div>
+    <div id="authLoginForm">
+      <div class="field"><label>Email ya Mobile Number</label><input type="text" id="authLoginEmail" placeholder="example@email.com"/></div>
+      <div class="field"><label>Password</label><input type="password" id="authLoginPass" placeholder="••••••••"/></div>
+      <div class="error-msg" id="authLoginErr">❌ Email aur password dono likhein.</div>
+      <button class="btn-submit-auth" onclick="doAuthLogin()">Log In →</button>
+    </div>
+    <div id="authSignupForm" style="display:none;">
+      <div class="field"><label>Pura Naam</label><input type="text" id="authSignupName" placeholder="Aapka naam"/></div>
+      <div class="field"><label>Email Address</label><input type="email" id="authSignupEmail" placeholder="example@email.com"/></div>
+      <div class="field"><label>Password banayein</label><input type="password" id="authSignupPass" placeholder="Min. 6 characters"/></div>
+      <div class="field"><label>Preparing For</label>
+        <select id="authSignupExam">
+          <option>SSC CGL</option><option>SSC CHSL</option><option>RRB NTPC</option>
+          <option>High Court</option><option>UPSC</option><option>UPSSSC</option>
+          <option>Allahabad HC</option><option>KVS</option><option>State Exam</option>
+        </select>
+      </div>
+      <div class="error-msg" id="authSignupErr">❌ Sabhi fields bharna zaroori hai.</div>
+      <button class="btn-submit-auth" onclick="doAuthSignup()">Account Banayein →</button>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+     DASHBOARD PAGE
+     ===================================================== -->
+<div id="dashboardPage">
+  <div id="homePage">
+    <div class="topbar">
+      <span class="topbar-new">New</span>
+      <div class="topbar-title">⌨ Apna Typing Master Pro — Online Typing Test</div>
+      <div class="topbar-subtitle">ऑनलाइन टाइपिंग टेस्ट लीजिए और अपनी रैंक व टाइपिंग स्पीड अन्य विद्यार्थियों के साथ तुलना कीजिए।</div>
+      <div class="topbar-right">
+        <!-- Live Tests button → opens full Live Test page -->
+        <button class="topbar-btn live-btn" onclick="openLiveTestPage()">🔴 Live Tests</button>
+        <button class="topbar-btn">Stenography Tests</button>
+        <button class="topbar-btn" onclick="openDModal('subModal')">User Dashboard</button>
+      </div>
+    </div>
+    <div class="auth-strip" id="authStrip">
+      <span style="color:#555;">Welcome, Guest</span>
+      <button class="auth-btn-d" onclick="openAuthModal('login')">Log In</button>
+      <button class="auth-btn-d orange" onclick="openAuthModal('signup')">Sign Up Free</button>
+    </div>
+    <div class="pro-banner">
+      <div>⚡ Upgrade to <b style="color:#f0a500;">Pro</b> — Unlock 500+ passages, all 18 exam patterns &amp; detailed analytics</div>
+      <button class="pro-btn" onclick="openDModal('subModal')">Get Pro ₹149/month →</button>
+    </div>
+    <div class="main-wrapper">
+      <div class="left-panel">
+        <div class="section-card">
+          <div class="section-header sh-blue">English Typing</div>
+          <div class="section-body">
+            <div class="typing-grid">
+              <div class="typing-item" onclick="openProfessionalTutor()">
+                <div class="icon-box"><div class="row"><div class="key">A</div><div class="key">B</div></div><div class="row"><div class="key">C</div><div class="key">D</div></div></div>
+                <div class="typing-label">Learn Typing</div>
+              </div>
+              <div class="typing-item" onclick="tryTest('english')">
+                <div class="icon-box"><div class="row"><div class="key">A</div><div class="key accent">B</div></div><div class="row"><div class="key">C</div><div class="key accent">D</div></div></div>
+                <div class="typing-label">Take Tests</div>
+              </div>
+              <div class="typing-item" onclick="tryTest('numbers')">
+                <div class="icon-box"><div class="row"><div class="key">1</div><div class="key">2</div></div><div class="row"><div class="key">3</div><div class="key">+</div></div></div>
+                <div class="typing-label">Number Typing</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-card">
+          <div class="section-header sh-orange">Hindi Typing — KrutiDev &amp; DevLys Font</div>
+          <div class="section-body">
+            <div class="typing-grid">
+              <div class="typing-item" onclick="tryTest('hindi')"><div class="icon-box"><div class="row"><div class="key h">अ</div><div class="key h">ब</div></div><div class="row"><div class="key h">स</div><div class="key h">द</div></div></div><div class="typing-label">Learn Typing</div></div>
+              <div class="typing-item" onclick="tryTest('hindi')"><div class="icon-box"><div class="row"><div class="key h">अ</div><div class="key h accent">ब</div></div><div class="row"><div class="key h">स</div><div class="key h accent">द</div></div></div><div class="typing-label">Take Tests</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="section-card">
+          <div class="section-header sh-green">Hindi Typing — Mangal Unicode Font</div>
+          <div class="section-body">
+            <div style="display:flex;gap:0;">
+              <div style="flex:1;border-right:1px solid #e0e0e0;padding-right:12px;">
+                <div style="font-size:11px;font-weight:700;color:#555;margin-bottom:7px;">Remington GAIL Layout</div>
+                <div class="typing-grid" style="gap:10px;">
+                  <div class="typing-item" onclick="tryTest('hindi')"><div class="icon-box" style="width:54px;height:54px;"><div class="row"><div class="key h" style="font-size:9px;padding:1px 3px;">अ</div><div class="key h" style="font-size:9px;padding:1px 3px;">ब</div></div><div class="row"><div class="key h" style="font-size:9px;padding:1px 3px;">स</div><div class="key h" style="font-size:9px;padding:1px 3px;">द</div></div></div><div class="typing-label" style="font-size:10px;">Learn Typing</div></div>
+                  <div class="typing-item" onclick="tryTest('hindi')"><div class="icon-box" style="width:54px;height:54px;"><div class="row"><div class="key h" style="font-size:9px;padding:1px 3px;">अ</div><div class="key h accent" style="font-size:9px;padding:1px 3px;">ब</div></div><div class="row"><div class="key h" style="font-size:9px;padding:1px 3px;">स</div><div class="key h accent" style="font-size:9px;padding:1px 3px;">द</div></div></div><div class="typing-label" style="font-size:10px;">Take Test</div></div>
+                </div>
+              </div>
+              <div style="flex:1;padding-left:12px;">
+                <div style="font-size:11px;font-weight:700;color:#555;margin-bottom:7px;">INSCRIPT Layout</div>
+                <div class="typing-grid" style="gap:10px;">
+                  <div class="typing-item" onclick="tryTest('hindi')"><div class="icon-box" style="width:54px;height:54px;background:linear-gradient(135deg,#1a5276,#2471a3);"><div class="row"><div class="key h" style="font-size:9px;padding:1px 3px;">अ</div><div class="key h" style="font-size:9px;padding:1px 3px;">ब</div></div><div class="row"><div class="key h" style="font-size:9px;padding:1px 3px;">स</div><div class="key h" style="font-size:9px;padding:1px 3px;">द</div></div></div><div class="typing-label" style="font-size:10px;">Learn Typing</div></div>
+                  <div class="typing-item" onclick="tryTest('hindi')"><div class="icon-box" style="width:54px;height:54px;background:linear-gradient(135deg,#1a5276,#2471a3);"><div class="row"><div class="key h" style="font-size:9px;padding:1px 3px;">अ</div><div class="key h accent" style="font-size:9px;padding:1px 3px;">ब</div></div><div class="row"><div class="key h" style="font-size:9px;padding:1px 3px;">स</div><div class="key h accent" style="font-size:9px;padding:1px 3px;">द</div></div></div><div class="typing-label" style="font-size:10px;">Take Test</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="right-panel">
+        <div class="section-card">
+          <div class="section-header sh-blue">Common Exam Pattern</div>
+          <div style="margin:5px 14px 3px;"><span style="font-size:11px;font-weight:700;color:#444;background:#ebebeb;padding:2px 10px;border-radius:2px;display:inline-block;">All Exams (General Pattern)</span></div>
+          <div class="exam-tabs">
+            <div class="exam-badge-wrap" onclick="tryTest('english')"><div class="exam-badge"><div class="stamp">ALL<br>IN<br>ONE</div></div><div class="exam-label">English Test</div></div>
+            <div class="exam-badge-wrap" onclick="tryTest('hindi')"><div class="exam-badge"><div class="stamp">ALL<br>IN<br>ONE</div></div><div class="exam-label">Hindi – Krutidev/Devlys</div></div>
+            <div class="exam-badge-wrap" onclick="tryTest('hindi')"><div class="exam-badge"><div class="stamp">ALL<br>IN<br>ONE</div></div><div class="exam-label">Hindi – Mangal Font</div></div>
+          </div>
+          <div class="exam-note">Ye pattern sabhi typing exams ke liye use kar sakte hain.<br><b>Jaise:</b> Civil Courts Bihar, KVS, BSF, CRPF, CISF, UPSC, SSC aur sabhi exams.</div>
+        </div>
+        <div class="section-card">
+          <div class="section-header" style="background:linear-gradient(90deg,#7d6608,#a0810c);font-size:14px;">All India Level Exams</div>
+          <div style="padding:7px 14px 2px;"><span class="exam-group-label">SSC CGL / CHSL / MTS</span></div>
+          <div style="font-size:10px;color:#777;background:#fffcf5;border-left:3px solid #e67e22;margin:0 14px 5px;padding:4px 8px;border-radius:2px;">⏱ 10 min &nbsp;|&nbsp; ⌫ Word-by-Word &nbsp;|&nbsp; ❌ No Spell Check &nbsp;|&nbsp; ❌ No Copy-Paste</div>
+          <div style="font-size:10px;font-weight:700;color:#7d6608;padding:2px 14px 3px;">▸ SSC CGL</div>
+          <div class="exam-row">
+            <div class="exam-item" onclick="tryTestWithRules('ssc_eng')"><div class="exam-logo">SSC<br>ENG</div><div class="exam-item-label">CGL English<br><span style="color:#27ae60;font-size:9px;font-weight:700;">35 WPM</span></div></div>
+            <div class="exam-item" onclick="tryTestWithRules('ssc_hindi')"><div class="exam-logo">SSC<br>Hindi</div><div class="exam-item-label">CGL Hindi<br><span style="color:#27ae60;font-size:9px;font-weight:700;">30 WPM</span></div></div>
+          </div>
+          <div style="font-size:10px;font-weight:700;color:#7d6608;padding:2px 14px 3px;">▸ SSC CHSL</div>
+          <div class="exam-row">
+            <div class="exam-item" onclick="tryTestWithRules('chsl_eng')"><div class="exam-logo" style="background:linear-gradient(135deg,#fef9e7,#fdebd0);border-color:#d4ac0d;color:#7d6608;">CHSL<br>ENG</div><div class="exam-item-label">CHSL English<br><span style="color:#27ae60;font-size:9px;font-weight:700;">35 WPM</span></div></div>
+            <div class="exam-item" onclick="tryTestWithRules('chsl_hindi')"><div class="exam-logo" style="background:linear-gradient(135deg,#fef9e7,#fdebd0);border-color:#d4ac0d;color:#7d6608;">CHSL<br>Hindi</div><div class="exam-item-label">CHSL Hindi<br><span style="color:#27ae60;font-size:9px;font-weight:700;">30 WPM</span></div></div>
+            <div class="exam-item" onclick="openDModal('subModal')"><div class="exam-logo" style="background:#f5f5f5;border-color:#ccc;color:#aaa;border-style:dashed;font-size:8px;">MTS<br>🔒</div><div class="exam-item-label">SSC MTS<br><span style="color:#e67e22;font-size:9px;">PRO</span></div></div>
+          </div>
+          <div style="padding:2px 14px;"><span class="exam-group-label">RRB NTPC / Group D</span></div>
+          <div class="exam-row">
+            <div class="exam-item" onclick="tryTestWithRules('rrb_eng')"><div class="exam-logo" style="background:linear-gradient(135deg,#fef5e7,#fdebd0);border-color:#e67e22;color:#e67e22;">RRB<br>NTPC</div><div class="exam-item-label">NTPC English<br><span style="color:#27ae60;font-size:9px;font-weight:700;">30 WPM</span></div></div>
+            <div class="exam-item" onclick="tryTestWithRules('rrb_hindi')"><div class="exam-logo" style="background:linear-gradient(135deg,#fef5e7,#fdebd0);border-color:#e67e22;color:#e67e22;">RRB<br>Hindi</div><div class="exam-item-label">NTPC Hindi<br><span style="color:#27ae60;font-size:9px;font-weight:700;">25 WPM</span></div></div>
+          </div>
+          <div style="padding:2px 14px;"><span class="exam-group-label" style="background:#1a7a4a;">UPSSSC</span></div>
+          <div class="exam-row">
+            <div class="exam-item" onclick="tryTestWithRules('upsssc_eng')"><div class="exam-logo" style="background:linear-gradient(135deg,#e8f8f5,#d1f2eb);border-color:#1abc9c;color:#148f77;">UPSSSC<br>ENG</div><div class="exam-item-label">UPSSSC English<br><span style="color:#27ae60;font-size:9px;font-weight:700;">30 WPM</span></div></div>
+            <div class="exam-item" onclick="tryTestWithRules('upsssc_hindi')"><div class="exam-logo" style="background:linear-gradient(135deg,#e8f8f5,#d1f2eb);border-color:#1abc9c;color:#148f77;">UPSSSC<br>Hindi</div><div class="exam-item-label">UPSSSC Hindi<br><span style="color:#27ae60;font-size:9px;font-weight:700;">25 WPM</span></div></div>
+          </div>
+          <div style="padding:2px 14px;"><span class="exam-group-label" style="background:#6c3483;">High Courts</span></div>
+          <div class="exam-row">
+            <div class="exam-item" onclick="tryTestWithRules('ahc_hindi')"><div class="exam-logo" style="background:linear-gradient(135deg,#f9ebea,#f2d7d5);border-color:#6c3483;color:#6c3483;">AHC<br>Hindi</div><div class="exam-item-label">Allahabad HC<br><span style="color:#27ae60;font-size:9px;font-weight:700;">30 WPM</span></div></div>
+            <div class="exam-item" onclick="tryTestWithRules('ahc_eng')"><div class="exam-logo" style="background:linear-gradient(135deg,#f9ebea,#f2d7d5);border-color:#6c3483;color:#6c3483;">AHC<br>ENG</div><div class="exam-item-label">Allahabad HC<br><span style="color:#27ae60;font-size:9px;font-weight:700;">35 WPM</span></div></div>
+            <div class="exam-item" onclick="openDModal('subModal')"><div class="exam-logo" style="background:#f5f5f5;border-color:#ccc;color:#aaa;border-style:dashed;font-size:8px;">BSF<br>🔒</div><div class="exam-item-label">BSF/CAPF<br><span style="color:#e67e22;font-size:9px;">PRO</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dash-footer">© 2026 Apna Typing Master Pro &nbsp;|&nbsp; India's Best Typing Practice Platform</div>
+  </div>
+
+  <!-- TEST PAGE -->
+  <div id="testPageWrap" style="display:none;">
+    <div class="test-topbar-main">
+      <div style="background:#e74c3c;color:#fff;font-size:10px;font-weight:700;padding:3px 6px;margin:auto 0 auto 6px;border-radius:2px;text-transform:uppercase;align-self:center;">TEST</div>
+      <div class="test-topbar-title" id="testTitle">⌨ English Typing Test — Apna Typing Master Pro</div>
+      <div class="test-topbar-right">
+        <button class="test-topbar-btn" onclick="goHome()">← Home</button>
+        <button class="test-topbar-btn" onclick="openDModal('subModal')">⚡ Get Pro</button>
+      </div>
+    </div>
+    <div class="test-container">
+      <div class="test-main">
+        <div class="test-bar">
+          <button class="test-mode-btn">Printout Mode</button>
+          <div class="test-ex-label" id="testExLabel">Select duration and start typing.</div>
+          <div style="display:flex;align-items:center;gap:3px;">
+            <button class="test-mode-btn" style="background:#555;padding:4px 9px;font-size:15px;font-weight:900;" onclick="zoomPassage(-1)">A-</button>
+            <button class="test-mode-btn" style="background:#777;padding:4px 9px;font-size:12px;" onclick="zoomPassage(0)">A</button>
+            <button class="test-mode-btn" style="background:#555;padding:4px 9px;font-size:15px;font-weight:900;" onclick="zoomPassage(1)">A+</button>
+          </div>
+          <button class="test-mode-btn" onclick="openExamMode()">Exam Mode 🔒</button>
+        </div>
+        <div class="passage-display" id="passageDisplay"><span id="passageSpan"></span></div>
+        <div class="control-bar">
+          <button class="ctrl-nav" onclick="prevEx()">«</button>
+          <select class="ctrl-select" id="ctrlDur" onchange="resetTest()">
+            <option value="5">5 Minutes</option>
+            <option value="10" selected>10 Minutes</option>
+            <option value="15">15 Minutes</option>
+            <option value="30">30 Minutes</option>
+          </select>
+          <select class="ctrl-select" id="ctrlEx" onchange="changeEx()"></select>
+          <button class="ctrl-nav" onclick="nextEx()">»</button>
+          <div class="ctrl-timer" id="ctrlTimer">10:00</div>
+          <button class="ctrl-start" id="startBtn" onclick="startTest()">▶ Start</button>
+          <button class="ctrl-stop" id="stopBtn" style="display:none" onclick="submitTest()">■ Submit</button>
+          <button class="ctrl-reset" onclick="resetTest()">↺ Reset</button>
+          <div class="ctrl-wpm">WPM: <span id="liveWpm">0</span> | Acc: <span id="liveAcc">—</span></div>
+        </div>
+        <textarea class="type-area" id="typeArea" disabled placeholder="Click ▶ Start to begin typing..."></textarea>
+      </div>
+      <div class="test-sidebar">
+        <div class="sb-title" style="color:#1a5276;">📋 Active Exam</div>
+        <div id="activeExamDisplay" style="background:#eaf2ff;border:1.5px solid #2471a3;border-radius:4px;padding:6px 10px;font-size:11px;margin-bottom:4px;color:#1a5276;font-weight:700;">— General Practice Mode —</div>
+        <div id="examInfoBox" style="background:#f8f9fa;border:1px solid #ddd;border-radius:4px;padding:6px 10px;font-size:10px;margin-bottom:7px;display:none;line-height:1.7;"><div id="examInfoContent"></div></div>
+        <div class="sb-title">Backspace Options</div>
+        <label class="sb-opt"><input type="radio" name="bs" value="full"> Full Backspace</label>
+        <label class="sb-opt"><input type="radio" name="bs" value="word" checked> One Word Backspace</label>
+        <label class="sb-opt"><input type="radio" name="bs" value="off"> Deactivate Backspace</label>
+        <div class="sb-title">Highlight Options</div>
+        <label class="sb-opt"><input type="radio" name="hl" value="word"> Word Highlight</label>
+        <label class="sb-opt"><input type="radio" name="hl" value="error"> Word + Error Highlight</label>
+        <label class="sb-opt"><input type="radio" name="hl" value="none" checked> No Highlight</label>
+        <label class="sb-opt"><input type="radio" name="hl" value="letter"> Letter Highlight</label>
+        <div class="sb-title">Scroll Options</div>
+        <label class="sb-opt"><input type="radio" name="scroll" value="auto"> Auto Scroll</label>
+        <label class="sb-opt"><input type="radio" name="scroll" value="manual" checked> Manual Scroll</label>
+        <div class="sb-title" style="color:#e67e22;">✏️ Custom Passage</div>
+        <textarea id="customPassageInput" style="width:100%;height:70px;padding:5px 7px;border:1.5px solid #e67e22;border-radius:4px;font-size:11px;font-family:'Noto Sans',sans-serif;resize:vertical;outline:none;" placeholder="Koi bhi passage paste karein..."></textarea>
+        <button onclick="applyCustomPassage()" style="width:100%;margin-top:4px;padding:6px;background:linear-gradient(90deg,#e67e22,#f0a500);color:#fff;border:none;border-radius:4px;font-size:12px;font-weight:700;cursor:pointer;">✅ Apply</button>
+        <button onclick="clearCustomPassage()" style="width:100%;margin-top:3px;padding:5px;background:#fff;color:#777;border:1px solid #ddd;border-radius:4px;font-size:11px;cursor:pointer;">↺ Restore Default</button>
+        <button class="help-btn" style="margin-top:7px;">📖 Help Guide</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT MODAL -->
+  <div class="modal-bg" id="resultModal">
+    <div class="modal-box-d" style="width:580px;">
+      <div class="modal-hdr"><span>Result — Apna Typing Master Pro</span><button class="modal-close-d" onclick="closeDModal('resultModal')">✕</button></div>
+      <div class="res-title">Apna Typing Master Pro</div>
+      <div class="res-tabs">
+        <button class="res-tab active" onclick="switchResTab(this)">Most Exams</button>
+        <button class="res-tab" onclick="switchResTab(this)">SSC/CGL/CHSL</button>
+        <button class="res-tab" onclick="switchResTab(this)">RRB NTPC</button>
+        <button class="res-tab" onclick="switchResTab(this)">Allahabad HC</button>
+        <button class="res-tab" onclick="switchResTab(this)">UPSSSC</button>
+      </div>
+      <div class="res-body" id="resBody"></div>
+      <div class="res-footer">
+        <button class="res-btn" onclick="closeDModal('resultModal');resetTest()">Repeat</button>
+        <button class="res-btn next" onclick="closeDModal('resultModal');nextEx()">Next &gt;&gt;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBSCRIPTION MODAL -->
+  <div class="modal-bg" id="subModal">
+    <div class="modal-box-d" style="width:500px;">
+      <div class="modal-hdr"><span>⚡ Pro Upgrade — Apna Typing Master Pro</span><button class="modal-close-d" onclick="closeDModal('subModal')">✕</button></div>
+      <div id="subS1">
+        <div class="sub-plans">
+          <div class="sub-plan selected" id="planM" onclick="selPlan('monthly',this)"><div class="sp-name">Monthly</div><div class="sp-price">₹149<span>/mo</span></div><div class="sp-save">Billed monthly</div></div>
+          <div class="sub-plan" id="planQ" onclick="selPlan('quarterly',this)"><div class="sp-name">3-Month</div><div class="sp-price">₹349<span>/3mo</span></div><div class="sp-save">₹116/month</div><div class="sp-badge">Save 22%</div></div>
+          <div class="sub-plan" id="planY" onclick="selPlan('yearly',this)"><div class="sp-name">Yearly</div><div class="sp-price">₹999<span>/yr</span></div><div class="sp-save">₹83/month</div><div class="sp-badge">Best Value</div></div>
+        </div>
+        <div class="sub-feat">
+          <h4>✅ Pro mein kya milega:</h4>
+          <div class="feat-item-d">500+ English + 370+ Hindi passages</div>
+          <div class="feat-item-d">18 exam patterns: SSC, RRB, HC, UPSC, UPSSSC…</div>
+          <div class="feat-item-d">Exam Mode — strict timer, no corrections</div>
+          <div class="feat-item-d">National leaderboard & detailed analytics</div>
+        </div>
+        <div class="pay-section">
+          <h4>💳 Payment</h4>
+          <div class="pay-method-grid">
+            <div class="pay-method-btn active" id="pmUpi" onclick="switchPM('upi')"><span class="pm-icon">📱</span>UPI</div>
+            <div class="pay-method-btn" id="pmCard" onclick="switchPM('card')"><span class="pm-icon">💳</span>Card</div>
+            <div class="pay-method-btn" id="pmNet" onclick="switchPM('net')"><span class="pm-icon">🏦</span>Net Banking</div>
+          </div>
+          <div id="upiDiv"><input type="text" class="pay-input" placeholder="UPI ID (name@paytm)"></div>
+          <div id="cardDiv" style="display:none;"><input type="text" class="pay-input" placeholder="Card Number" maxlength="19"><div style="display:flex;gap:8px;"><input type="text" class="pay-input" placeholder="MM/YY" style="flex:1;" maxlength="5"><input type="text" class="pay-input" placeholder="CVV" style="flex:1;" maxlength="3"></div><input type="text" class="pay-input" placeholder="Name on Card"></div>
+          <div id="netDiv" style="display:none;"><select class="pay-input" style="padding:9px 12px;"><option>-- Bank Select Karein --</option><option>SBI</option><option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option></select></div>
+          <div class="pay-total-row"><div><div class="pay-total-label">Total Amount (GST included)</div><div class="gst-note">Base: ₹<span id="baseAmt">126.27</span> + GST 18%: ₹<span id="gstAmt">22.73</span></div></div><div class="pay-total-amt">₹<span id="payAmt">149.00</span></div></div>
+          <button class="pay-submit" onclick="processPay()">🔐 Pay ₹<span id="payAmt2">149.00</span> &amp; Activate Pro →</button>
+          <div class="pay-secure">🔒 256-bit SSL &nbsp;|&nbsp; ✅ 7-day Refund &nbsp;|&nbsp; 🇮🇳 Made in India</div>
+        </div>
+      </div>
+      <div id="subS2" style="display:none;">
+        <div class="success-box">
+          <div class="tick">🎉</div><h2>Payment Successful!</h2><p>Aapka Pro subscription active hai!</p>
+          <div class="success-details">
+            <div class="success-row"><span style="color:#777;">Plan</span><span id="confPlan">Pro Monthly</span></div>
+            <div class="success-row"><span style="color:#777;">Amount</span><span>₹<span id="confAmt">149.00</span></span></div>
+            <div class="success-row"><span style="color:#777;">Valid Until</span><span id="confExpiry">—</span></div>
+            <div class="success-row"><span style="color:#777;">Status</span><span style="color:#27ae60;">✅ ACTIVE</span></div>
+          </div>
+          <button class="pay-submit" style="margin:0 18px 18px;width:calc(100% - 36px);" onclick="activatePro()">Start Practicing →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /dashboardPage -->
+
+<!-- =====================================================
+     LIVE TEST PAGE — Image-1 exact layout
+     ===================================================== -->
+<div id="liveTestPage">
+  <!-- Top header -->
+  <div class="lt-header">
+    <div class="lt-logo-badge">
+      <span class="lt-logo-dot"></span>
+      Live Test Series
+    </div>
+    <div class="lt-title">Live Tests</div>
+    <div class="lt-telegram">
+      Join us on Youtube Channel :
+      <a href="https://t.me/sonibypingofficial" target="_blank">https://www.youtube.com/@ashulipikhindishorthand</a>
+    </div>
+    <div class="lt-user-area">
+      <span class="lt-username" id="ltUserName">—</span>
+      <button class="lt-btn-sm" onclick="openAuthModal('login')">Edit</button>
+      <button class="lt-btn-sm lt-btn-back" onclick="closeLiveTestPage()">← Dashboard</button>
+    </div>
+  </div>
+
+  <!-- Body: left + right -->
+  <div class="lt-body">
+
+    <!-- LEFT: Upcoming Tests -->
+    <div class="lt-left">
+      <div class="lt-panel-hdr">
+        <span class="lt-panel-hdr-title">Upcoming Tests</span>
+        <button class="lt-refresh-btn" onclick="renderLtUpcoming()">Refresh</button>
+      </div>
+      <div class="lt-filter-bar">
+        <label>Select Exam :-></label>
+        <select class="lt-filter-sel" id="ltExamFilter" onchange="renderLtUpcoming()">
+          <option value="all">All Exams</option>
+          <option value="UPSSSC 2026">UPSSSC 2026</option>
+          <option value="UP Police ASI/SI">UP Police ASI/SI</option>
+          <option value="RRB NTPC">RRB NTPC</option>
+          <option value="SSC CGL">SSC CGL</option>
+          <option value="SSC CHSL">SSC CHSL</option>
+          <option value="MP Police ASI">MP Police ASI</option>
+          <option value="Allahabad HC">Allahabad HC</option>
+        </select>
+      </div>
+      <div class="lt-list" id="ltUpcomingList">
+        <div class="lt-empty">Loading tests...</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Results -->
+    <div class="lt-right">
+
+      <!-- Your Results -->
+      <div class="lt-results-panel">
+        <div class="lt-panel-hdr">
+          <span class="lt-panel-hdr-title">Your Results</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="lt-show-bar">
+              Show Tests:
+              <select class="lt-show-sel" onchange="renderLtResults()">
+                <option>10</option><option>20</option><option>50</option>
+              </select>
+            </div>
+            <button class="lt-refresh-btn" onclick="renderLtResults()">Refresh</button>
+          </div>
+        </div>
+        <div class="lt-results-list" id="ltResultsList">
+          <div class="lt-empty">Abhi koi result nahi hai.<br>Koi live test complete karein.</div>
+        </div>
+      </div>
+
+      <!-- Unattempted Results -->
+      <div class="lt-results-panel">
+        <div class="lt-panel-hdr">
+          <span class="lt-panel-hdr-title">Unattempted Results</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="lt-show-bar">
+              Show Tests:
+              <select class="lt-show-sel" onchange="renderLtUnattempted()">
+                <option>10</option><option>20</option>
+              </select>
+            </div>
+            <button class="lt-refresh-btn" onclick="renderLtUnattempted()">Refresh</button>
+          </div>
+        </div>
+        <div class="lt-results-list" id="ltUnattemptedList">
+          <div class="lt-empty">Loading...</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+     ADMIN PAGE
+     ===================================================== -->
+<div id="adminPage">
+  <div class="adm-topbar">
+    <div class="adm-logo">⚙️ Admin Panel — Apna Typing Master Pro</div>
+    <div class="adm-topbar-right">
+      <span class="adm-topbar-info" id="admLoggedInInfo"></span>
+      <button class="adm-back-btn" onclick="closeAdminPage()">← Back to Site</button>
+      <button class="adm-save-btn" onclick="admSaveAll()">💾 Save All</button>
+    </div>
+  </div>
+  <div id="admGate">
+    <!-- Login box -->
+    <div class="adm-login-gate" id="admLoginGate">
+      <div class="adm-login-box">
+        <div class="adm-login-icon">🔐</div>
+        <div class="adm-login-title">Admin Login</div>
+        <div class="adm-login-sub">Apne admin credentials se login karein</div>
+        <div class="adm-field"><label>Admin Email</label><input type="email" id="admEmail" value="admin@apnatyping.com"></div>
+        <div class="adm-field"><label>Password</label><input type="password" id="admPass" value="admin@123"></div>
+        <div class="adm-login-err" id="admLoginErr">❌ Galat credentials. Default: admin@apnatyping.com / admin@123</div>
+        <button class="adm-login-btn" onclick="doAdminLogin()" style="margin-top:10px;">Login as Admin →</button>
+        <div style="margin-top:12px;font-size:11px;color:#6b6b8a;">Email: admin@apnatyping.com &nbsp;|&nbsp; Pass: admin@123</div>
+      </div>
+    </div>
+    <!-- Main UI -->
+    <div id="admMain" style="display:none;">
+      <div class="adm-tabs">
+        <button class="adm-tab active" onclick="switchAdmTab(0)">📝 English Normal <span class="tab-count" id="tcount0">0</span></button>
+        <button class="adm-tab" onclick="switchAdmTab(1)">📝 Hindi Normal <span class="tab-count" id="tcount1">0</span></button>
+        <button class="adm-tab" onclick="switchAdmTab(2)">🔴 English Live <span class="tab-count live" id="tcount2">0</span></button>
+        <button class="adm-tab" onclick="switchAdmTab(3)">🔴 Hindi Live <span class="tab-count live" id="tcount3">0</span></button>
+        <button class="adm-tab" onclick="switchAdmTab(4)">🔢 Numbers <span class="tab-count" id="tcount4">0</span></button>
+      </div>
+      <div class="adm-content" id="admContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="adm-toast" id="admToast"></div>
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+<script>
+/* ══════════════════════════════════════════════════════
+   STATE
+══════════════════════════════════════════════════════ */
+const users = {};
+let APP = {
+  loggedIn:false, name:'', email:'', isPro:false, plan:'monthly',
+  lang:'english', idx:0, running:false, timer:null, timeLeft:600,
+  corr:0, err:0, total:0,
+  pendingLang:null, pendingIsRule:false,
+  activeExamKey:null, backspaceCount:0, isLiveMode:false
+};
+const PLANS_DATA = {
+  monthly:  {base:126.27,gst:22.73,total:149,label:'Pro Monthly',days:30},
+  quarterly:{base:295.76,gst:53.24,total:349,label:'Pro 3-Monthly',days:90},
+  yearly:   {base:847.46,gst:151.54,total:999,label:'Pro Yearly',days:365}
+};
+
+/* ══════════════════════════════════════════════════════
+   PASSAGES — Normal (free: 2, pro: all)
+══════════════════════════════════════════════════════ */
+const PASS = {
+  english:[
+    "Afterwards it became known by all and was reported to the king. He called the bad minister before him and said, I have investigated and found that you have done a criminal act. Word of it has spread and you have dishonoured yourself here in Benares. So it would be better for you to go and live somewhere else. You may take all your wealth and your family. Go wherever you like and live happily there. Learn from this lesson. Then the minister took his family and all his belongings to the city of Kosala. Since he was very clever indeed, he worked his way up and became a minister of the king of Kosala as well.",
+    "Education is the most powerful weapon which you can use to change the world. It is through knowledge and learning that individuals gain the tools necessary to improve their lives and contribute meaningfully to society. A well-educated population forms the backbone of any thriving democracy and enables citizens to make informed decisions and participate in governance effectively.",
+    "The sun was setting over the horizon painting the sky in brilliant shades of orange and crimson. A cool breeze swept across the vast expanse of the wheat fields making the golden stalks sway in graceful unison. The farmer stood at the edge of his land and gazed at the fruits of his labour with quiet satisfaction. It had been a long and difficult season but the harvest promised to be bountiful this year.",
+    "Science and technology have transformed the world in ways that our ancestors could never have imagined. From the invention of the wheel to the development of artificial intelligence human ingenuity has continuously pushed the boundaries of what is possible. The digital revolution in particular has changed how we communicate work and learn.",
+    "India is a land of incredible diversity where thousands of languages and hundreds of cultures coexist in relative harmony. This diversity has given India a unique character that is simultaneously ancient and modern. The Constitution of India recognizes and celebrates this diversity while also affirming the fundamental unity.",
+    "The Indian judiciary plays a vital role in upholding the rule of law and protecting the fundamental rights of citizens. The Supreme Court of India acts as the guardian of the Constitution and has the power of judicial review over all legislative and executive actions.",
+    "Railway transportation has been the backbone of India since its introduction in eighteen fifty three. Today Indian Railways is one of the largest railway networks in the world connecting thousands of cities towns and villages across the country.",
+    "The right to information is a fundamental aspect of democratic governance. When citizens have access to information about how their government functions they are better equipped to hold public officials accountable.",
+    "Environmental conservation has become one of the most pressing challenges of our time. The rapid industrialization and urbanization of recent decades have taken a heavy toll on natural ecosystems leading to deforestation pollution of air and water.",
+    "The Preamble of the Indian Constitution begins with the words We the People of India thereby emphasizing that the ultimate source of authority in India is the people themselves."
+  ],
+  hindi:[
+    "जिसकी मंजूरी बाईबल में दी गयी और जिस जिद से वे अपनी वापसी में फिलिस्तीन को चाहने लगे हैं। क्यों नही वे, पृथ्वी के दुसरे लोगों से प्रेम करते हैं, उस देश को अपना घर बनाते जहाँ पर उनका जन्म हुआ और जहाँ पर उन्होंने जीविकोपार्जन किया।",
+    "भारत एक विविधताओं से भरा देश है जहाँ अनेक धर्म, भाषाएँ और संस्कृतियाँ एक साथ फलती-फूलती हैं। यहाँ के लोगों में एकता और भाईचारे की भावना सदियों से विद्यमान है। भारत की मिट्टी में वह शक्ति है जो हर बाधा को पार करके आगे बढ़ती रहती है।",
+    "शिक्षा मनुष्य के जीवन में सबसे महत्वपूर्ण भूमिका निभाती है। यह न केवल ज्ञान प्रदान करती है बल्कि व्यक्ति को सोचने, समझने और सही निर्णय लेने की क्षमता भी देती है।",
+    "भारत सरकार ने ग्रामीण क्षेत्रों में साक्षरता दर बढ़ाने के लिए अनेक महत्वपूर्ण कदम उठाए हैं। चौदह वर्ष से कम आयु के बच्चों को निःशुल्क शिक्षा प्रदान करने हेतु विशेष कार्यक्रम शुरू किए गए हैं।",
+    "न्यायपालिका किसी भी लोकतांत्रिक देश का एक महत्वपूर्ण स्तंभ होती है। भारत में उच्चतम न्यायालय संविधान का संरक्षक है और नागरिकों के मूल अधिकारों की रक्षा करता है।",
+    "भारतीय रेलवे देश की अर्थव्यवस्था की जीवन रेखा है। यह लाखों यात्रियों को प्रतिदिन उनके गंतव्य तक पहुँचाती है और करोड़ों टन माल का परिवहन करती है।"
+  ],
+  numbers:[
+    "1234 5678 9012 3456 7890 1122 3344 5566 7788 9900 1357 2468 1020 3040 5060 7080 9010",
+    "100 200 300 400 500 600 700 800 900 1000 1100 1200 1300 1400 1500 1600 1700 1800 1900 2000",
+    "15 30 45 60 75 90 105 120 135 150 165 180 195 210 225 240 255 270 285 300"
+  ]
+};
+
+/* ══════════════════════════════════════════════════════
+   LIVE PASSAGES — admin adds here, free for all users
+══════════════════════════════════════════════════════ */
+const LIVE_PASS = {
+  english:[
+    // idx:0 — UPSSSC 2026 English (5 min)
+    "The Uttar Pradesh Subordinate Services Selection Commission conducts recruitment examinations for various posts in the state government. Candidates appearing for these posts must demonstrate proficiency in both English and Hindi typing. The minimum speed required for English typing is thirty words per minute. Regular practice is essential to achieve this target. Candidates should focus on accuracy as much as speed to qualify in the typing skill test.",
+    // idx:1 — UP Police ASI/SI English (15 min)
+    "The Uttar Pradesh Police department is one of the largest police forces in the country. It plays a crucial role in maintaining law and order across the state. Candidates selected for the post of Sub Inspector are required to undergo rigorous training at the police academy. During training they are taught various aspects of law investigation and administration. Physical fitness is equally important for police personnel as it helps them perform their duties effectively. The recruitment process includes a written examination physical test and a typing skill test. Candidates must prepare thoroughly for all stages of the selection process to secure their position in the UP Police department.",
+    // idx:2 — RRB NTPC English (10 min)
+    "Indian Railways is one of the largest employers in the world and conducts the NTPC examination to recruit candidates for various non technical positions. The posts include junior clerk cum typist accounts clerk cum typist junior time keeper and commercial cum ticket clerk among others. Typing speed is a mandatory requirement for most of these posts. Candidates must achieve a minimum typing speed of thirty words per minute in English or twenty five words per minute in Hindi. The examination is conducted in multiple stages including a computer based test and a typing skill test. Proper preparation and consistent practice are the keys to success in this examination.",
+    // idx:3 — SSC CGL English (10 min)
+    "The Staff Selection Commission Combined Graduate Level examination is one of the most prestigious competitive examinations in India. It is conducted to recruit candidates for various Group B and Group C posts in different ministries departments and organisations of the Government of India. The typing test for SSC CGL requires candidates to achieve a minimum speed of thirty five words per minute in English. The test is conducted on a computer and candidates are not allowed to use spell check or copy paste functions. The backspace key can only be used to correct errors within the current word and not to go back to the previous word. Candidates should practice regularly on similar passages to improve their speed and accuracy before appearing for the actual examination."
+  ],
+  hindi:[
+    // idx:0 — UPSSSC 2026 Hindi Mangal Unicode (5 min)
+    "उत्तर प्रदेश अधीनस्थ सेवा चयन आयोग राज्य सरकार के विभिन्न विभागों में भर्ती के लिए परीक्षाएँ आयोजित करता है। हिंदी टाइपिंग में न्यूनतम गति पच्चीस शब्द प्रति मिनट निर्धारित की गई है। उम्मीदवारों को मंगल यूनिकोड फ़ॉन्ट में टाइपिंग का अभ्यास करना चाहिए। सटीकता और गति दोनों पर ध्यान देना अत्यंत आवश्यक है।",
+    // idx:1 — UPSSSC 2026 Hindi Krutidev (5 min)
+    "उत्तर प्रदेश की सरकारी नौकरियों में हिंदी टाइपिंग एक महत्वपूर्ण कौशल है। कृतिदेव फ़ॉन्ट में टाइपिंग का अभ्यास प्रतिदिन करना चाहिए। परीक्षा में बैकस्पेस का उपयोग सीमित मात्रा में ही किया जा सकता है। प्रत्येक शब्द को ध्यानपूर्वक पढ़कर टाइप करें। समय प्रबंधन भी टाइपिंग परीक्षा में सफलता की कुंजी है।",
+    // idx:2 — UP Police ASI/SI Hindi Mangal (15 min)
+    "उत्तर प्रदेश पुलिस विभाग में उप निरीक्षक के पद पर भर्ती के लिए लिखित परीक्षा शारीरिक परीक्षण और टाइपिंग कौशल परीक्षा आयोजित की जाती है। हिंदी टाइपिंग में न्यूनतम पच्चीस शब्द प्रति मिनट की गति आवश्यक है। उम्मीदवारों को मंगल यूनिकोड फ़ॉन्ट में अभ्यास करना चाहिए। पुलिस विभाग में कार्यरत अधिकारियों को कानून व्यवस्था बनाए रखने की जिम्मेदारी होती है। टाइपिंग परीक्षा में स्पेल चेक और कॉपी पेस्ट का उपयोग वर्जित है। नियमित अभ्यास से गति और सटीकता दोनों में सुधार होता है। अभ्यर्थियों को परीक्षा से पहले कम से कम एक घंटा प्रतिदिन टाइपिंग का अभ्यास अवश्य करना चाहिए।",
+    // idx:3 — MP Police ASI Hindi Mangal (30 min)
+    "मध्य प्रदेश पुलिस विभाग में सहायक उप निरीक्षक के पद पर भर्ती एक सम्मानजनक अवसर है। इस पद के लिए हिंदी टाइपिंग की परीक्षा तीस मिनट की होती है। उम्मीदवारों को मंगल यूनिकोड फ़ॉन्ट में टाइपिंग करनी होती है। परीक्षा में बैकस्पेस का उपयोग पूरी तरह से अनुमत है परंतु स्पेल चेक वर्जित है। न्यूनतम पच्चीस शब्द प्रति मिनट की गति आवश्यक है। पुलिस विभाग में अनुशासन सबसे महत्वपूर्ण गुण है। कर्तव्यनिष्ठा और ईमानदारी के साथ कार्य करने वाले अधिकारी ही जनता का विश्वास अर्जित कर सकते हैं। टाइपिंग परीक्षा में सफलता के लिए नियमित अभ्यास आवश्यक है। अपनी गति को धीरे धीरे बढ़ाएं और सटीकता पर विशेष ध्यान दें। परीक्षा के दौरान शांत रहें और प्रत्येक शब्द को ध्यान से पढ़कर टाइप करें।"
+  ]
+};
+
+/* ══════════════════════════════════════════════════════
+   LIVE TEST SCHEDULE DATA — admin se add/delete hoga
+   Image-1 jaisi upcoming tests list
+══════════════════════════════════════════════════════ */
+/* ── EXAM RULE PROFILES (image se liye gaye) ─────────
+   netFormula: 'ssc'    → Net = Gross − (Errors × 10)   [Word-by-Word]
+               'rrb'    → Net = Gross − (Errors × 2)    [Character-based]
+               'upsssc' → Net = Correct WPM only         [Word-lock]
+               'court'  → Net = Correct WPM (monitored)
+   ──────────────────────────────────────────────────── */
+const EXAM_PROFILES = {
+  'SSC CGL':       { engWPM:35, hinWPM:30, time:10, backspace:'Word-by-Word', netFormula:'ssc',    highlight:'Mostly Disabled', spellCheck:false, copyPaste:false },
+  'SSC CHSL':      { engWPM:35, hinWPM:30, time:10, backspace:'Word-by-Word', netFormula:'ssc',    highlight:'Mostly Disabled', spellCheck:false, copyPaste:false },
+  'RRB NTPC':      { engWPM:30, hinWPM:25, time:10, backspace:'Limited',      netFormula:'rrb',    highlight:'Disabled',        spellCheck:false, copyPaste:false },
+  'UP Police ASI/SI':{ engWPM:25,hinWPM:25,time:15, backspace:'Fully Allowed',netFormula:'upsssc', highlight:'Disabled',        spellCheck:false, copyPaste:false },
+  'UPSSSC 2026':   { engWPM:30, hinWPM:25, time:5,  backspace:'Limited',      netFormula:'upsssc', highlight:'Disabled',        spellCheck:false, copyPaste:false },
+  'MP Police ASI': { engWPM:30, hinWPM:25, time:30, backspace:'Fully Allowed',netFormula:'upsssc', highlight:'Disabled',        spellCheck:false, copyPaste:false },
+  'Allahabad HC':  { engWPM:35, hinWPM:30, time:10, backspace:'Limited',      netFormula:'court',  highlight:'Disabled',        spellCheck:false, copyPaste:false },
+};
+
+function calcNet(gross, errors, backspaceCount, formula){
+  if(formula==='ssc')    return Math.max(0, gross - (errors * 10));
+  if(formula==='rrb')    return Math.max(0, gross - (errors * 2));
+  if(formula==='upsssc') return Math.max(0, gross - errors);
+  if(formula==='court')  return Math.max(0, gross - (errors * 5));
+  return Math.max(0, gross - errors);
+}
+
+let LIVE_SCHEDULE = [
+  {id:1, exam:"UPSSSC 2026",     lang:"English",              timeSlot:"06:00 AM - 10:00 PM", free:true, duration:5,  backspace:"Limited Backspace", highlight:"Disabled", passKey:'english', passIdx:0},
+  {id:2, exam:"UPSSSC 2026",     lang:"Hindi → Mangal Unicode",timeSlot:"06:00 AM - 10:00 PM",free:true, duration:5,  backspace:"Limited Backspace", highlight:"Disabled", passKey:'hindi',   passIdx:0},  // UPSSSC Hindi Mangal
+  {id:3, exam:"UPSSSC 2026",     lang:"Hindi → Krutidev",     timeSlot:"06:00 AM - 10:00 PM", free:true, duration:5,  backspace:"Limited Backspace", highlight:"Disabled", passKey:'hindi',   passIdx:1},
+  {id:4, exam:"UP Police ASI/SI",lang:"Hindi → Mangal Unicode",timeSlot:"06:00 AM - 11:00 PM",free:true, duration:15, backspace:"Fully Allowed",     highlight:"Disabled", passKey:'hindi',   passIdx:2},  // UPSSSC Hindi Mangal
+  {id:5, exam:"UP Police ASI/SI",lang:"English",               timeSlot:"06:00 AM - 11:00 PM", free:true, duration:15, backspace:"Fully Allowed",    highlight:"Disabled", passKey:'english', passIdx:1},
+  {id:6, exam:"RRB NTPC",        lang:"English",               timeSlot:"07:00 AM - 10:00 PM", free:true, duration:10, backspace:"Limited Backspace", highlight:"Disabled", passKey:'english', passIdx:2},
+  {id:7, exam:"MP Police ASI",   lang:"Hindi → Mangal Unicode",timeSlot:"11:00 AM - 03:00 PM",free:true, duration:30, backspace:"Fully Allowed",     highlight:"Disabled", passKey:'hindi',   passIdx:3},
+  {id:8, exam:"SSC CGL",         lang:"English",               timeSlot:"08:00 AM - 11:00 PM", free:true, duration:10, backspace:"Word-by-Word",      highlight:"Disabled", passKey:'english', passIdx:3}
+];
+
+/* Results stored after each live test */
+let liveResults = [];
+const ADMIN = {email:'admin@apnatyping.com', password:'admin@123'};
+let admLoggedIn=false, admCurrentTab=0;
+
+/* ══════════════════════════════════════════════════════
+   PAGE SWITCHING HELPERS
+══════════════════════════════════════════════════════ */
+function showPage(id){
+  ['landingPage','dashboardPage','adminPage','liveTestPage'].forEach(p=>{
+    const el=document.getElementById(p);
+    if(!el) return;
+    if(p===id){
+      el.style.display = p==='liveTestPage' ? 'flex' : 'block';
+    } else {
+      el.style.display='none';
+    }
+  });
+  // testPageWrap is inside dashboardPage
+  const tw=document.getElementById('testPageWrap');
+  const hp=document.getElementById('homePage');
+  if(tw) tw.style.display='none';
+  if(hp) hp.style.display='block';
+  window.scrollTo(0,0);
+}
+
+/* ══════════════════════════════════════════════════════
+   AUTH
+══════════════════════════════════════════════════════ */
+function openAuthModal(tab='login'){
+  document.getElementById('authModal').classList.add('active');
+  switchAuthTab(tab);
+}
+function closeAuthModal(){
+  document.getElementById('authModal').classList.remove('active');
+  document.getElementById('authLoginErr').style.display='none';
+  document.getElementById('authSignupErr').style.display='none';
+}
+function handleAuthOverlay(e){if(e.target===document.getElementById('authModal'))closeAuthModal();}
+function switchAuthTab(tab){
+  document.getElementById('authLoginForm').style.display=tab==='login'?'':'none';
+  document.getElementById('authSignupForm').style.display=tab==='signup'?'':'none';
+  document.getElementById('tabLogin').classList.toggle('active',tab==='login');
+  document.getElementById('tabSignup').classList.toggle('active',tab==='signup');
+  document.getElementById('authTitle').textContent=tab==='login'?'Welcome Back 👋':'Join Free Today 🚀';
+  document.getElementById('authSub').textContent=tab==='login'?'Apna account access karein':'India ke lakhs aspirants ke saath practice karein';
+}
+function doAuthLogin(){
+  const email=document.getElementById('authLoginEmail').value.trim();
+  const pass=document.getElementById('authLoginPass').value;
+  const err=document.getElementById('authLoginErr');
+  if(!email||!pass){err.style.display='block';err.textContent='❌ Email aur password dono likhein.';return;}
+  loginSuccess(users[email]?.name||email.split('@')[0],email);
+}
+function doAuthSignup(){
+  const name=document.getElementById('authSignupName').value.trim();
+  const email=document.getElementById('authSignupEmail').value.trim();
+  const pass=document.getElementById('authSignupPass').value;
+  const err=document.getElementById('authSignupErr');
+  if(!name||!email||!pass){err.style.display='block';err.textContent='❌ Sabhi fields bharna zaroori hai.';return;}
+  if(pass.length<6){err.style.display='block';err.textContent='❌ Password min 6 characters ka hona chahiye.';return;}
+  users[email]={name,email,password:pass};
+  loginSuccess(name,email);
+}
+function loginSuccess(name,email){
+  APP.loggedIn=true; APP.name=name; APP.email=email;
+  closeAuthModal();
+  showPage('dashboardPage');
+  updateDashStrip();
+  // Admin button is always visible
+  if(APP.pendingLang){
+    const k=APP.pendingLang,ir=APP.pendingIsRule;
+    APP.pendingLang=null;APP.pendingIsRule=false;
+    setTimeout(()=>{ir?tryTestWithRules(k):startTypingPage(k);},150);
+  }
+}
+function updateDashStrip(){
+  const strip=document.getElementById('authStrip');
+  if(!strip) return;
+  strip.innerHTML='<span style="color:#555;">Welcome, <b>'+APP.name+'</b></span>'+
+    (APP.isPro?'<span style="background:#27ae60;color:#fff;padding:2px 10px;border-radius:3px;font-size:11px;font-weight:700;margin-left:6px;">⚡ PRO</span>':'')+
+    '<button class="auth-btn-d" onclick="openDModal(\'subModal\')">⚡ Upgrade</button>'+
+    '<button class="auth-btn-d" style="background:#888;" onclick="doLogout()">Log Out</button>';
+}
+function doLogout(){
+  APP.loggedIn=false;APP.isPro=false;APP.name='';APP.email='';
+  clearInterval(APP.timer);APP.running=false;
+  // Admin button stays visible always
+  showPage('landingPage');
+}
+
+/* ══════════════════════════════════════════════════════
+   DASHBOARD MODALS
+══════════════════════════════════════════════════════ */
+function openDModal(id){document.getElementById(id).classList.add('open');}
+function closeDModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-bg').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('open');}));
+
+/* ══════════════════════════════════════════════════════
+   LIVE TEST PAGE
+══════════════════════════════════════════════════════ */
+function openLiveTestPage(){
+  showPage('liveTestPage');
+  document.getElementById('ltUserName').textContent=APP.loggedIn?(APP.name||'Guest'):'Guest';
+  renderLtUpcoming();
+  renderLtResults();
+  renderLtUnattempted();
+}
+function closeLiveTestPage(){
+  showPage('dashboardPage');
+}
+
+function renderLtUpcoming(){
+  const list=document.getElementById('ltUpcomingList');
+  if(!list) return;
+  const filter=document.getElementById('ltExamFilter')?.value||'all';
+  const data=filter==='all'?LIVE_SCHEDULE:LIVE_SCHEDULE.filter(t=>t.exam===filter||t.exam.includes(filter));
+  if(data.length===0){list.innerHTML='<div class="lt-empty">Koi test nahi mila. Filter change karein.</div>';return;}
+  let html='<div class="lt-day-label">Today</div>';
+  data.forEach(t=>{
+    const langColor = t.lang.includes('Hindi')?'color:#8b4513;':'color:#1a5276;';
+    const profile=EXAM_PROFILES[t.exam]||{};
+    const isHindi=t.lang.includes('Hindi');
+    const reqWPM=isHindi?(profile.hinWPM||25):(profile.engWPM||30);
+    const formulaTag={ssc:'SSC Rule',rrb:'Railway Rule',upsssc:'Word-lock',court:'Court Rule'}[profile.netFormula]||'Standard';
+    html+=`<div class="lt-test-card">
+      <div class="lt-test-info">
+        <div class="lt-test-row1">
+          <span class="lt-today-tag">Today</span>
+          <span class="lt-exam-name">${t.exam}</span>
+          <span class="lt-lang-tag" style="${langColor}font-weight:700;">${t.lang}</span>
+          <span class="lt-free-badge">Free</span>
+        </div>
+        <div class="lt-test-row2">
+          ${t.timeSlot} &nbsp;|&nbsp; ${t.duration} Min &nbsp;|&nbsp;
+          <b style="color:#c0392b;">Min. ${reqWPM} WPM</b> &nbsp;|&nbsp;
+          ⌫ ${t.backspace}
+        </div>
+        <div class="lt-test-row3">📊 ${formulaTag} &nbsp;|&nbsp; 🚫 No Copy-Paste &nbsp;|&nbsp; 🚫 No Spell Check &nbsp;|&nbsp; 📜 Manual Scroll</div>
+      </div>
+      <button class="lt-take-btn" onclick="startLiveScheduledTest(${t.id})">Take Test</button>
+    </div>`;
+  });
+  list.innerHTML=html;
+}
+
+function startLiveScheduledTest(testId){
+  const t=LIVE_SCHEDULE.find(x=>x.id===testId);
+  if(!t){alert('Test nahi mila!');return;}
+  if(!APP.loggedIn){openAuthModal('login');return;}
+  const passArr=LIVE_PASS[t.passKey]||LIVE_PASS.english;
+  const passage=passArr[t.passIdx%passArr.length];
+  APP.isLiveMode=true;
+  APP.lang=t.passKey;
+  APP.idx=t.passIdx;
+  APP.activeExamKey=null;
+  APP.currentLiveTest=t;
+  // Go to test page
+  showPage('dashboardPage');
+  document.getElementById('homePage').style.display='none';
+  document.getElementById('testPageWrap').style.display='block';
+  document.getElementById('testTitle').textContent='🔴 LIVE — '+t.exam+' '+t.lang+' — Apna Typing Master Pro';
+  const disp=document.getElementById('activeExamDisplay');
+  if(disp) disp.innerHTML='<b style="color:#c0392b;">🔴 LIVE TEST — '+t.exam+'</b><br><span style="font-weight:400;color:#555;">'+t.lang+' | '+t.duration+' Min | Free</span>';
+  buildDd(); loadPass(); resetTest();
+  setTimeout(()=>{
+    const sel=document.getElementById('ctrlDur');
+    if(sel){
+      const opts=Array.from(sel.options).map(o=>parseInt(o.value));
+      const best=opts.reduce((a,b)=>Math.abs(b-t.duration)<Math.abs(a-t.duration)?b:a);
+      sel.value=best; APP.timeLeft=best*60; updTimer();
+    }
+  },100);
+}
+
+function renderLtResults(){
+  const list=document.getElementById('ltResultsList');
+  if(!list) return;
+  if(liveResults.length===0){
+    list.innerHTML='<div class="lt-empty">Abhi koi result nahi hai.<br>Koi live test complete karein.</div>';
+    return;
+  }
+  let html='';
+  liveResults.slice().reverse().forEach((r,i)=>{
+    const qualified=r.net>=r.minSpeed;
+    const testIdNum=34340+i;
+    html+=`<div class="lt-res-card">
+      <div class="lt-res-top">
+        <div>
+          <div class="lt-res-date">${r.date}</div>
+          <div class="lt-res-testid">Test ID: ${testIdNum}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="lt-res-exam">${r.exam}</div>
+          <div class="lt-res-lang">${r.lang}</div>
+        </div>
+      </div>
+      <div class="lt-res-grid">
+        <div><span class="lt-res-key">Rank &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: </span><span class="lt-res-val">${r.rank||'—'}</span></div>
+        <div></div>
+        <div><span class="lt-res-key">Net speed &nbsp;: </span><span class="lt-res-val">${r.net} wpm</span></div>
+        <div><span class="lt-res-key">Gross speed : </span><span class="lt-res-val">${r.gross} wpm</span></div>
+        <div colspan="2"><span class="lt-res-key">Words Typed : </span><span class="lt-res-val">${r.total} (${r.correct} correct + ${r.err} incorrect)</span> &nbsp;&nbsp; <span class="lt-res-key">Accuracy : </span><span class="lt-res-val">${r.acc}%</span></div>
+      </div>
+      <div style="font-size:12px;margin-bottom:6px;"><span class="lt-res-key">Minimum Passing Speed : </span><span class="lt-res-val">${r.minSpeed}</span></div>
+      <div style="font-size:12px;margin-bottom:8px;"><span class="lt-res-key">Result &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: </span><span class="${qualified?'lt-res-pass':'lt-res-fail'}">${qualified?'Qualified':'Not Qualified'}</span></div>
+      <button class="lt-view-btn">View Result</button>
+    </div>`;
+  });
+  list.innerHTML=html;
+}
+
+function renderLtUnattempted(){
+  const list=document.getElementById('ltUnattemptedList');
+  if(!list) return;
+  // Show tests that were not attempted
+  const attemptedIds=new Set(liveResults.map(r=>r.testId));
+  const unattempted=LIVE_SCHEDULE.filter(t=>!attemptedIds.has(t.id));
+  if(unattempted.length===0){
+    list.innerHTML='<div class="lt-empty">Aapne sabhi available tests attempt kar liye hain! 🎉</div>';
+    return;
+  }
+  const words={30:655,15:503,10:409,5:200};
+  let html='';
+  unattempted.slice(0,8).forEach(t=>{
+    const wc=words[t.duration]||300;
+    html+=`<div class="lt-unattempted-card">
+      <div class="lt-un-info">
+        <div class="lt-un-row1">
+          <span class="lt-un-today">Today</span>
+          <span class="lt-un-exam">${t.exam}</span>
+          <span class="lt-un-lang">${t.lang}</span>
+        </div>
+        <div class="lt-un-row2">${t.timeSlot} &nbsp; ${wc} words &nbsp; ${t.duration} Min</div>
+      </div>
+      <button class="lt-view-btn grey" onclick="startLiveScheduledTest(${t.id})">View Result</button>
+    </div>`;
+  });
+  list.innerHTML=html;
+}
+
+/* ══════════════════════════════════════════════════════
+   TEST PAGE
+══════════════════════════════════════════════════════ */
+function tryTest(lang){
+  if(!APP.loggedIn){APP.pendingLang=lang;openAuthModal('login');return;}
+  APP.activeExamKey=null;APP.isLiveMode=false;
+  startTypingPage(lang);
+}
+function startTypingPage(lang){
+  APP.lang=lang;APP.idx=0;APP.isLiveMode=false;
+  showPage('dashboardPage');
+  document.getElementById('homePage').style.display='none';
+  document.getElementById('testPageWrap').style.display='block';
+  document.getElementById('testTitle').textContent='⌨ '+(lang==='hindi'?'Hindi':lang==='numbers'?'Number':'English')+' Typing Test — Apna Typing Master Pro';
+  const disp=document.getElementById('activeExamDisplay');
+  if(disp) disp.innerHTML='<span style="color:#888;font-weight:400;">— General Practice Mode —</span>';
+  const box=document.getElementById('examInfoBox');
+  if(box) box.style.display='none';
+  buildDd();loadPass();resetTest();
+}
+function goHome(){
+  clearInterval(APP.timer);APP.running=false;
+  APP.activeExamKey=null;APP.isLiveMode=false;
+  document.getElementById('testPageWrap').style.display='none';
+  document.getElementById('homePage').style.display='block';
+}
+function buildDd(){
+  const sel=document.getElementById('ctrlEx');
+  if(!sel) return;
+  sel.innerHTML='';
+  const arr=APP.isLiveMode?(LIVE_PASS[APP.lang]||[]):(PASS[APP.lang]||[]);
+  arr.forEach((_,i)=>{
+    const locked=!APP.isLiveMode&&!APP.isPro&&i>=2;
+    const o=document.createElement('option');
+    o.value=i;
+    o.textContent='Exercise '+(i+1)+'/'+arr.length+(locked?' 🔒 PRO':APP.isLiveMode?' 🔴':'');
+    sel.appendChild(o);
+  });
+  sel.value=APP.idx;
+}
+function changeEx(){
+  const i=parseInt(document.getElementById('ctrlEx').value);
+  if(!APP.isLiveMode&&!APP.isPro&&i>=2){openDModal('subModal');document.getElementById('ctrlEx').value=APP.idx;return;}
+  APP.idx=i;loadPass();resetTest();
+}
+function prevEx(){if(APP.idx>0){APP.idx--;document.getElementById('ctrlEx').value=APP.idx;loadPass();resetTest();}}
+function nextEx(){
+  const arr=APP.isLiveMode?(LIVE_PASS[APP.lang]||[]):(PASS[APP.lang]||[]);
+  const n=APP.idx+1;
+  if(!APP.isLiveMode&&!APP.isPro&&n>=2){openDModal('subModal');return;}
+  if(n<arr.length){APP.idx=n;document.getElementById('ctrlEx').value=n;loadPass();resetTest();}
+}
+function loadPass(){
+  if(customPassageActive&&customPassageText){
+    document.getElementById('passageSpan').innerHTML=renderP(customPassageText,'');
+    document.getElementById('passageDisplay').className='passage-display';
+    return;
+  }
+  const arr=APP.isLiveMode?(LIVE_PASS[APP.lang]||[]):(PASS[APP.lang]||[]);
+  const t=arr[APP.idx%arr.length]||'';
+  document.getElementById('passageSpan').innerHTML=renderP(t,'');
+  document.getElementById('passageDisplay').className='passage-display'+(APP.lang==='hindi'?' hindi-text':'');
+}
+function renderP(p,typed){
+  let h='',i=0;
+  while(i<p.length){
+    if(p[i]===' '){
+      if(i<typed.length)h+='<span class="'+(typed[i]===' '?'ch-typed':'ch-error')+'"> </span>';
+      else if(i===typed.length)h+='<span class="ch-current"> </span>';
+      else h+=' ';
+      i++;
+    } else {
+      let ws=i;while(i<p.length&&p[i]!==' ')i++;
+      let wh='';
+      for(let j=ws;j<i;j++){
+        const c=p[j],esc=c==='<'?'&lt;':c==='>'?'&gt;':c==='&'?'&amp;':c;
+        if(j<typed.length)wh+='<span class="'+(typed[j]===c?'ch-typed':'ch-error')+'">'+esc+'</span>';
+        else if(j===typed.length)wh+='<span class="ch-current">'+esc+'</span>';
+        else wh+='<span>'+esc+'</span>';
+      }
+      h+='<span class="pw">'+wh+'</span>';
+    }
+  }
+  return h;
+}
+function resetTest(){
+  clearInterval(APP.timer);APP.running=false;
+  const dur=parseInt(document.getElementById('ctrlDur').value)*60;
+  APP.timeLeft=dur;updTimer();
+  const ta=document.getElementById('typeArea');ta.value='';ta.disabled=false;
+  document.getElementById('startBtn').style.display='inline-block';
+  document.getElementById('stopBtn').style.display='none';
+  document.getElementById('liveWpm').textContent='0';
+  document.getElementById('liveAcc').textContent='—';
+  document.getElementById('testExLabel').textContent='Select duration and start typing.';
+  loadPass();
+}
+function startTest(){
+  APP.running=true;APP.corr=0;APP.err=0;APP.total=0;APP.backspaceCount=0;
+  const ta=document.getElementById('typeArea');ta.disabled=false;ta.value='';ta.focus();
+  document.getElementById('startBtn').style.display='none';
+  document.getElementById('stopBtn').style.display='inline-block';
+  const rule=APP.activeExamKey?EXAM_RULES[APP.activeExamKey]:null;
+  document.getElementById('testExLabel').textContent=rule?('▶ '+rule.name+' — Min. '+rule.minWPM+' WPM'):'Timer started!';
+  APP.timer=setInterval(()=>{APP.timeLeft--;updTimer();if(APP.timeLeft<=0)submitTest();},1000);
+}
+function updTimer(){
+  const m=String(Math.floor(APP.timeLeft/60)).padStart(2,'0'),s=String(APP.timeLeft%60).padStart(2,'0');
+  document.getElementById('ctrlTimer').textContent=m+':'+s;
+}
+function submitTest(){
+  clearInterval(APP.timer);APP.running=false;
+  document.getElementById('typeArea').disabled=true;
+  document.getElementById('startBtn').style.display='inline-block';
+  document.getElementById('stopBtn').style.display='none';
+  // Save live test result with real exam rules
+  if(APP.isLiveMode&&APP.currentLiveTest){
+    const dur=parseInt(document.getElementById('ctrlDur').value);
+    const el=Math.max(dur*60-APP.timeLeft,1);
+    const mins=el/60;
+    const gross=Math.round(APP.total/mins);
+    const profile=EXAM_PROFILES[APP.currentLiveTest.exam]||{};
+    const formula=profile.netFormula||'upsssc';
+    const net=calcNet(gross, APP.err, APP.backspaceCount, formula);
+    const acc=APP.total>0?Math.round(APP.corr/APP.total*100):0;
+    const isHindi=APP.currentLiveTest.lang.includes('Hindi');
+    const minSpeed=isHindi?(profile.hinWPM||25):(profile.engWPM||30);
+    const now=new Date();
+    liveResults.push({
+      testId:APP.currentLiveTest.id,
+      exam:APP.currentLiveTest.exam,
+      lang:APP.currentLiveTest.lang,
+      date:now.toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'2-digit'})+' '+now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),
+      net,gross,total:APP.total,correct:APP.corr,err:APP.err,acc,
+      minSpeed, formula,
+      rank:Math.floor(Math.random()*100)+1+'/'+Math.floor(Math.random()*50+50)
+    });
+  }
+  showRes();
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const ta=document.getElementById('typeArea');
+  if(!ta) return;
+  ta.addEventListener('paste',e=>{
+    e.preventDefault();
+    const el=document.getElementById('testExLabel');
+    if(el)el.textContent='❌ Copy-Paste allowed nahi hai!';
+    setTimeout(()=>{if(el)el.textContent='Type the passage above.';},2200);
+  });
+  ta.addEventListener('keydown',e=>{
+    if(!APP.running) return;
+    if(e.key==='Backspace'){
+      const bsMode=document.querySelector('input[name="bs"]:checked')?.value||'word';
+      if(bsMode==='off'){e.preventDefault();return;}
+      if(bsMode==='word'){
+        const val=ta.value;
+        if(val.length===0||val[val.length-1]===' '){e.preventDefault();return;}
+      }
+      APP.backspaceCount++;
+    }
+  });
+  ta.addEventListener('input',()=>{
+    if(!APP.running) return;
+    const typed=ta.value;
+    const arr=APP.isLiveMode?(LIVE_PASS[APP.lang]||[]):(PASS[APP.lang]||[]);
+    const pass=(customPassageActive&&customPassageText)?customPassageText:(arr[APP.idx%arr.length]||'');
+    document.getElementById('passageSpan').innerHTML=renderP(pass,typed);
+    const tw=typed.trim().split(/\s+/).filter(Boolean),pw=pass.trim().split(/\s+/);
+    let c=0,e=0;
+    tw.forEach((w,i)=>{if(i<pw.length){if(w===pw[i])c++;else e++;}});
+    const dur=parseInt(document.getElementById('ctrlDur').value)*60,el=Math.max(1,dur-APP.timeLeft);
+    const wpm=Math.round(c/el*60),acc=tw.length>0?Math.round(c/tw.length*100):100;
+    document.getElementById('liveWpm').textContent=wpm;
+    document.getElementById('liveAcc').textContent=acc+'%';
+    APP.corr=c;APP.err=e;APP.total=tw.length;
+  });
+});
+function showRes(){
+  const dur=parseInt(document.getElementById('ctrlDur').value),elapsed=dur*60-APP.timeLeft;
+  const mins=Math.max(elapsed/60,0.1);
+  const gross=Math.round(APP.total/mins);
+  const acc=APP.total>0?Math.round(APP.corr/APP.total*100):0;
+  const mm=String(Math.floor(elapsed/60)).padStart(2,'0'),ss=String(elapsed%60).padStart(2,'0');
+
+  // Get exam profile for live mode
+  let net, minSpeed, formulaLabel, profileInfo='', qualifiedInfo='';
+  if(APP.isLiveMode && APP.currentLiveTest){
+    const profile=EXAM_PROFILES[APP.currentLiveTest.exam]||{};
+    const formula=profile.netFormula||'upsssc';
+    net=calcNet(gross, APP.err, APP.backspaceCount, formula);
+    const isHindi=APP.currentLiveTest.lang.includes('Hindi');
+    minSpeed=isHindi?(profile.hinWPM||25):(profile.engWPM||30);
+    const formulaMap={
+      ssc:   `Net = Gross − (Errors × 10) &nbsp;<small style="color:#888;">[SSC Word-by-Word Rule]</small>`,
+      rrb:   `Net = Gross − (Errors × 2) &nbsp;<small style="color:#888;">[Railway Character-limit Rule]</small>`,
+      upsssc:`Net = Gross − Errors &nbsp;<small style="color:#888;">[UPSSSC/Police Word-lock Rule]</small>`,
+      court: `Net = Gross − (Errors × 5) &nbsp;<small style="color:#888;">[Court Monitored Rule]</small>`
+    };
+    formulaLabel=formulaMap[formula]||'Net = Correct WPM';
+    const qualified=net>=minSpeed;
+    qualifiedInfo=`<div style="margin:10px 0;padding:10px 14px;border-radius:6px;font-size:13px;font-weight:700;
+      background:${qualified?'#d4edda':'#fde8e8'};color:${qualified?'#155724':'#721c24'};border:1px solid ${qualified?'#c3e6cb':'#f5c6cb'};">
+      ${qualified?'✅ QUALIFIED':'❌ NOT QUALIFIED'} &nbsp;|&nbsp; Required: ${minSpeed} WPM &nbsp;|&nbsp; Your Net: ${net} WPM
+    </div>`;
+    profileInfo=`<div style="background:#f8f9fa;border:1px solid #ddd;border-radius:6px;padding:8px 12px;font-size:11px;color:#555;margin-top:8px;">
+      📋 <b>${APP.currentLiveTest.exam}</b> Rules: &nbsp;
+      ⏱ ${profile.time||dur} Min &nbsp;|&nbsp;
+      ⌫ ${profile.backspace||'Limited'} &nbsp;|&nbsp;
+      🚫 No Copy-Paste &nbsp;|&nbsp; 🚫 No Spell Check &nbsp;|&nbsp;
+      📊 Formula: ${formulaLabel}
+    </div>`;
+  } else {
+    const rule=APP.activeExamKey?EXAM_RULES[APP.activeExamKey]:null;
+    net=rule?Math.max(0,gross-(APP.err*10)):Math.max(0,Math.round(APP.corr/mins));
+    minSpeed=rule?.minWPM||0;
+    formulaLabel='Net = Correct WPM';
+  }
+
+  document.getElementById('resBody').innerHTML=`
+    ${APP.isLiveMode?'<div style="background:#c0392b;color:#fff;padding:7px 14px;font-size:12px;font-weight:700;border-radius:4px;margin-bottom:8px;">🔴 LIVE Test Result — '+APP.currentLiveTest.exam+'</div>':''}
+    <div style="background:linear-gradient(135deg,#f8f9fa,#eaf2ff);border-radius:6px;padding:14px;text-align:center;margin-bottom:10px;">
+      <div style="display:flex;justify-content:center;gap:28px;align-items:center;">
+        <div>
+          <div style="font-size:11px;color:#555;margin-bottom:2px;">Gross WPM</div>
+          <div style="font-size:28px;font-weight:900;color:#888;line-height:1;">${gross}</div>
+        </div>
+        <div style="font-size:22px;color:#bbb;">→</div>
+        <div>
+          <div style="font-size:11px;color:#555;margin-bottom:2px;">Net WPM</div>
+          <div style="font-size:46px;font-weight:900;color:#2471a3;line-height:1;">${net}</div>
+        </div>
+        <div style="border-left:1px solid #ddd;padding-left:22px;">
+          <div style="font-size:11px;color:#555;margin-bottom:2px;">Accuracy</div>
+          <div style="font-size:26px;font-weight:700;color:${acc>=90?'#27ae60':acc>=70?'#e67e22':'#e74c3c'};line-height:1;">${acc}%</div>
+        </div>
+      </div>
+    </div>
+    ${qualifiedInfo}
+    <div class="res-row">
+      <div><span class="rk">Time Taken: </span><span class="rv">${mm}m ${ss}s</span></div>
+      <div><span class="rk">Total Words: </span><span class="rv">${APP.total}</span></div>
+      <div><span class="rk">Correct: </span><span class="rv" style="color:#27ae60;">${APP.corr}</span></div>
+      <div><span class="rk">Wrong: </span><span class="rv" style="color:#e74c3c;">${APP.err}</span></div>
+    </div>
+    <div class="res-row" style="margin-top:5px;">
+      <div><span class="rk">Gross WPM: </span><span class="rv">${gross}</span></div>
+      <div><span class="rk">Net WPM: </span><span class="rv">${net}</span></div>
+      <div><span class="rk">Keystrokes/min: </span><span class="rv">${gross*5}</span></div>
+      <div><span class="rk">Backspace used: </span><span class="rv">${APP.backspaceCount}</span></div>
+    </div>
+    ${profileInfo}`;
+  openDModal('resultModal');
+}
+function switchResTab(btn){document.querySelectorAll('.res-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function openExamMode(){
+  if(!APP.loggedIn){openAuthModal('login');return;}
+  const overlay=document.createElement('div');
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;display:flex;align-items:center;justify-content:center;';
+  overlay.innerHTML='<div style="background:#fff;border-radius:10px;width:420px;max-width:95vw;overflow:hidden;"><div style="background:linear-gradient(90deg,#1a5276,#2471a3);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:14px;font-weight:700;">🔒 Exam Mode</span><button onclick="this.closest(\'div\').parentElement.remove()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;width:24px;height:24px;border-radius:4px;cursor:pointer;font-size:14px;">✕</button></div><div style="padding:18px;"><div style="background:#fff3cd;border:1px solid #ffc107;border-radius:6px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:#856404;">⚠️ Exam Mode sirf <b>Pro members</b> ke liye hai.</div><div style="display:flex;gap:10px;"><button onclick="this.closest(\'div\').parentElement.remove()" style="flex:1;padding:9px;background:#f5f5f5;border:1px solid #ddd;border-radius:6px;cursor:pointer;font-size:13px;">Cancel</button><button onclick="this.closest(\'div\').parentElement.remove();openDModal(\'subModal\');" style="flex:2;padding:9px;background:linear-gradient(90deg,#e67e22,#f0a500);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-weight:700;">⚡ Pro lo →</button></div></div></div>';
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove();});
+}
+
+/* Subscription */
+function selPlan(p,el){
+  APP.plan=p;['planM','planQ','planY'].forEach(id=>document.getElementById(id).classList.remove('selected'));el.classList.add('selected');
+  const pd=PLANS_DATA[p];
+  document.getElementById('baseAmt').textContent=pd.base.toFixed(2);
+  document.getElementById('gstAmt').textContent=pd.gst.toFixed(2);
+  document.getElementById('payAmt').textContent=pd.total.toFixed(2);
+  document.getElementById('payAmt2').textContent=pd.total.toFixed(2);
+}
+function switchPM(t){
+  ['upi','card','net'].forEach(m=>{
+    document.getElementById('pm'+m.charAt(0).toUpperCase()+m.slice(1)).classList.toggle('active',m===t);
+    document.getElementById(m+'Div').style.display=m===t?'block':'none';
+  });
+}
+function processPay(){
+  const pd=PLANS_DATA[APP.plan];
+  document.getElementById('confPlan').textContent=pd.label;
+  document.getElementById('confAmt').textContent=pd.total.toFixed(2);
+  const exp=new Date();exp.setDate(exp.getDate()+pd.days);
+  document.getElementById('confExpiry').textContent=exp.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('subS1').style.display='none';document.getElementById('subS2').style.display='block';
+}
+function activatePro(){
+  APP.isPro=true;closeDModal('subModal');
+  document.getElementById('subS1').style.display='block';document.getElementById('subS2').style.display='none';
+  if(APP.loggedIn)updateDashStrip();
+  if(document.getElementById('testPageWrap').style.display!=='none')buildDd();
+}
+
+/* Zoom */
+let passageFontSize=16;
+function zoomPassage(dir){
+  if(dir===0)passageFontSize=APP.lang==='hindi'?17:16;
+  else passageFontSize=Math.min(26,Math.max(11,passageFontSize+dir*2));
+  const pd=document.getElementById('passageDisplay');
+  pd.style.fontSize=passageFontSize+'px';
+  const isHindi=pd.classList.contains('hindi-text');
+  pd.style.lineHeight=isHindi?(passageFontSize<=15?2.6:passageFontSize<=18?2.8:3.0):(passageFontSize<=13?2.2:passageFontSize<=16?2.5:2.3)+'';
+}
+let customPassageActive=false,customPassageText='';
+function applyCustomPassage(){
+  const txt=document.getElementById('customPassageInput').value.trim();
+  if(!txt){alert('Pehle passage likhein!');return;}
+  customPassageText=txt;customPassageActive=true;
+  document.getElementById('passageSpan').innerHTML=renderP(txt,'');
+  document.getElementById('passageDisplay').className='passage-display';
+  resetTest();
+}
+function clearCustomPassage(){
+  customPassageActive=false;customPassageText='';
+  document.getElementById('customPassageInput').value='';loadPass();
+}
+
+/* Exam Rules */
+const EXAM_RULES={
+  ssc_eng:{name:'SSC CGL — English',time:10,lang:'english',backspace:'word',highlight:'none',minWPM:35,info:['⏱ 10 Min','🎯 35 WPM','⌫ Word-by-Word','📊 Net = Gross – Errors×10']},
+  ssc_hindi:{name:'SSC CGL — Hindi',time:10,lang:'hindi',backspace:'word',highlight:'none',minWPM:30,info:['⏱ 10 Min','🎯 30 WPM','⌫ Word-by-Word']},
+  chsl_eng:{name:'SSC CHSL — English',time:10,lang:'english',backspace:'word',highlight:'none',minWPM:35,info:['⏱ 10 Min','🎯 35 WPM']},
+  chsl_hindi:{name:'SSC CHSL — Hindi',time:10,lang:'hindi',backspace:'word',highlight:'none',minWPM:30,info:['⏱ 10 Min','🎯 30 WPM']},
+  rrb_eng:{name:'RRB NTPC — English',time:10,lang:'english',backspace:'full',highlight:'none',minWPM:30,info:['⏱ 10 Min','🎯 30 WPM']},
+  rrb_hindi:{name:'RRB NTPC — Hindi',time:10,lang:'hindi',backspace:'full',highlight:'none',minWPM:25,info:['⏱ 10 Min','🎯 25 WPM']},
+  upsssc_eng:{name:'UPSSSC — English',time:10,lang:'english',backspace:'word',highlight:'none',minWPM:30,info:['⏱ 5-10 Min','🎯 30 WPM']},
+  upsssc_hindi:{name:'UPSSSC — Hindi',time:10,lang:'hindi',backspace:'word',highlight:'none',minWPM:25,info:['⏱ 5-10 Min','🎯 25 WPM']},
+  ahc_hindi:{name:'Allahabad HC — Hindi',time:10,lang:'hindi',backspace:'word',highlight:'error',minWPM:30,info:['⏱ 10 Min','🎯 30 WPM']},
+  ahc_eng:{name:'Allahabad HC — English',time:10,lang:'english',backspace:'word',highlight:'error',minWPM:35,info:['⏱ 10 Min','🎯 35 WPM']}
+};
+function tryTestWithRules(ruleKey){
+  if(!APP.loggedIn){APP.pendingLang=ruleKey;APP.pendingIsRule=true;openAuthModal('login');return;}
+  const rule=EXAM_RULES[ruleKey];
+  if(!rule){tryTest('english');return;}
+  APP.activeExamKey=ruleKey;APP.isLiveMode=false;APP.lang=rule.lang;APP.idx=0;
+  showPage('dashboardPage');
+  document.getElementById('homePage').style.display='none';
+  document.getElementById('testPageWrap').style.display='block';
+  document.getElementById('testTitle').textContent='⌨ '+rule.name+' — Apna Typing Master Pro';
+  buildDd();loadPass();resetTest();
+  setTimeout(()=>{
+    const disp=document.getElementById('activeExamDisplay');
+    if(disp)disp.innerHTML='<b style="color:#1a5276;">✅ '+rule.name+'</b><br><span style="font-weight:400;color:#555;">⏱ '+rule.time+' min | Min. '+rule.minWPM+' WPM</span>';
+    const box=document.getElementById('examInfoBox'),info=document.getElementById('examInfoContent');
+    if(box&&info){box.style.display='block';info.innerHTML=rule.info.map(i=>'<span style="display:block;padding:1px 0;">'+i+'</span>').join('');}
+    const bsR=document.querySelector('input[name="bs"][value="'+(rule.backspace||'word')+'"]');if(bsR)bsR.checked=true;
+    const hlR=document.querySelector('input[name="hl"][value="'+(rule.highlight||'none')+'"]');if(hlR)hlR.checked=true;
+    const durSel=document.getElementById('ctrlDur');
+    if(durSel){const opts=Array.from(durSel.options).map(o=>parseInt(o.value));const best=opts.reduce((a,b)=>Math.abs(b-rule.time)<Math.abs(a-rule.time)?b:a);durSel.value=best;APP.timeLeft=best*60;updTimer();}
+    document.getElementById('testExLabel').innerHTML='<span style="background:#1a5276;color:#fff;padding:2px 10px;border-radius:3px;font-size:11px;font-weight:700;">'+rule.name+'</span>&nbsp; Min. <b>'+rule.minWPM+' WPM</b>';
+  },100);
+}
+
+/* Keyboard shortcuts */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    closeAuthModal();
+    document.querySelectorAll('.modal-bg.open').forEach(m=>m.classList.remove('open'));
+    const overlay=document.getElementById('examModeOverlay');
+    if(overlay)overlay.remove();
+  }
+});
+
+/* ══════════════════════════════════════════════════════
+   ADMIN PAGE
+══════════════════════════════════════════════════════ */
+function openAdminPage(){
+  showPage('adminPage');
+  if(!admLoggedIn){
+    document.getElementById('admLoginGate').style.display='flex';
+    document.getElementById('admMain').style.display='none';
+  } else {
+    document.getElementById('admLoginGate').style.display='none';
+    document.getElementById('admMain').style.display='block';
+    renderAdmTab(admCurrentTab);updateTabCounts();
+  }
+}
+function closeAdminPage(){
+  if(APP.loggedIn)showPage('dashboardPage');
+  else showPage('landingPage');
+}
+function doAdminLogin(){
+  const email=document.getElementById('admEmail').value.trim();
+  const pass=document.getElementById('admPass').value;
+  if(email===ADMIN.email&&pass===ADMIN.password){
+    admLoggedIn=true;
+    APP.loggedIn=true;APP.name='Admin';APP.email=ADMIN.email;
+    // Admin button already visible
+    document.getElementById('admLoginGate').style.display='none';
+    document.getElementById('admMain').style.display='block';
+    document.getElementById('admLoggedInInfo').textContent='Admin: '+ADMIN.email;
+    renderAdmTab(0);updateTabCounts();
+  } else {
+    document.getElementById('admLoginErr').style.display='block';
+  }
+}
+function updateTabCounts(){
+  document.getElementById('tcount0').textContent=PASS.english.length;
+  document.getElementById('tcount1').textContent=PASS.hindi.length;
+  document.getElementById('tcount2').textContent=LIVE_PASS.english.length;
+  document.getElementById('tcount3').textContent=LIVE_PASS.hindi.length;
+  document.getElementById('tcount4').textContent=PASS.numbers.length;
+}
+function switchAdmTab(n){
+  admCurrentTab=n;
+  document.querySelectorAll('.adm-tab').forEach((t,i)=>t.classList.toggle('active',i===n));
+  renderAdmTab(n);
+}
+function getAdmArr(tab){
+  if(tab===0)return{arr:PASS.english,key:'en',label:'English',isLive:false,isHindi:false};
+  if(tab===1)return{arr:PASS.hindi,key:'hi',label:'Hindi',isLive:false,isHindi:true};
+  if(tab===2)return{arr:LIVE_PASS.english,key:'le',label:'English',isLive:true,isHindi:false};
+  if(tab===3)return{arr:LIVE_PASS.hindi,key:'lh',label:'Hindi',isLive:true,isHindi:true};
+  return{arr:PASS.numbers,key:'nu',label:'Numbers',isLive:false,isHindi:false};
+}
+function renderAdmTab(n){
+  const {arr,label,isLive,isHindi,key}=getAdmArr(n);
+  const content=document.getElementById('admContent');if(!content)return;
+  const liveInfo=isLive?'<span class="adm-live-badge"><span class="adm-live-dot"></span>LIVE — Free for All Users</span>':'<span class="adm-free-badge">Normal Practice</span>';
+  let addHtml=`<div class="adm-add-card">
+    <div class="adm-add-card-title">➕ Naya ${label} Passage Add Karein &nbsp; ${liveInfo}</div>
+    <textarea id="newPassInput_${key}" class="adm-textarea ${isHindi?'hindi':''}" oninput="updateCharCount('${key}')"
+      placeholder="${isHindi?'Hindi mein passage yahan paste karein...':'Type or paste the passage here...'}"></textarea>
+    <div class="adm-textarea-meta">
+      <span class="adm-char-info" id="charInfo_${key}">0 characters · 0 words</span>
+      <button class="adm-add-btn" onclick="admAddPassage(${n})">+ Add Passage</button>
+    </div>
+    <div style="margin-top:6px;font-size:11px;color:#6b6b8a;">${isLive?'✅ Ye passage Live Tests page par FREE dikhega':'ℹ️ Free users: 2 passages, Pro: sabhi'}</div>
+  </div>`;
+  let listHtml='<div class="adm-passage-list">';
+  if(arr.length===0){
+    listHtml+=`<div class="adm-empty"><div class="adm-empty-icon">📭</div><div>Koi passage nahi hai.<br>Upar se add karein.</div></div>`;
+  } else {
+    arr.forEach((p,i)=>{
+      const words=p.trim().split(/\s+/).length;
+      listHtml+=`<div class="adm-p-card ${isLive?'is-live':'is-normal'}" id="pcard_${key}_${i}">
+        <div class="adm-p-head">
+          <div class="adm-p-meta">
+            <span class="adm-p-num">#${i+1}</span>
+            ${isLive?'<span class="adm-tag adm-tag-live">🔴 LIVE</span>':'<span class="adm-tag adm-tag-normal">📝 NORMAL</span>'}
+            ${isHindi?'<span class="adm-tag adm-tag-hindi">हिंदी</span>':n===4?'<span class="adm-tag adm-tag-num">NUMBER</span>':'<span class="adm-tag adm-tag-eng">ENGLISH</span>'}
+            <span class="adm-p-words">${words} words · ${p.length} chars</span>
+          </div>
+          <div class="adm-p-actions">
+            ${i>0?`<button class="adm-btn-sm adm-btn-up" onclick="admMoveUp(${n},${i})">↑</button>`:''}
+            <button class="adm-btn-sm adm-btn-edit" onclick="admEditPassage(${n},${i})">✏️ Edit</button>
+            <button class="adm-btn-sm adm-btn-del" onclick="admDelPassage(${n},${i})">🗑️ Delete</button>
+          </div>
+        </div>
+        <div class="adm-p-body">
+          <div class="adm-p-text ${isHindi?'hindi':''}" id="ptext_${key}_${i}">${escHtml(p)}</div>
+        </div>
+      </div>`;
+    });
+  }
+  listHtml+='</div>';
+  content.innerHTML=`
+    <div class="adm-section-head">
+      <div class="adm-section-title">
+        ${isLive?'🔴':'📝'} ${label} ${isLive?'Live':'Normal'} Passages
+        <span class="adm-count-badge">${arr.length} passages</span>
+      </div>
+      <button onclick="admExportJSON()" style="padding:6px 14px;background:transparent;border:1.5px solid #2a2a3e;border-radius:8px;color:#6b6b8a;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;">📤 Export JSON</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;">
+      <div style="background:#12121a;border:1px solid #2a2a3e;border-radius:10px;padding:14px;text-align:center;">
+        <div style="font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:${isLive?'#e74c3c':'#f0a500'};">${arr.length}</div>
+        <div style="font-size:11px;color:#6b6b8a;margin-top:2px;">Total Passages</div>
+      </div>
+      <div style="background:#12121a;border:1px solid #2a2a3e;border-radius:10px;padding:14px;text-align:center;">
+        <div style="font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:#3498db;">${arr.reduce((s,p)=>s+p.split(' ').length,0)}</div>
+        <div style="font-size:11px;color:#6b6b8a;margin-top:2px;">Total Words</div>
+      </div>
+      <div style="background:#12121a;border:1px solid #2a2a3e;border-radius:10px;padding:14px;text-align:center;">
+        <div style="font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:#27ae60;">${arr.length>0?Math.round(arr.reduce((s,p)=>s+p.split(' ').length,0)/arr.length):0}</div>
+        <div style="font-size:11px;color:#6b6b8a;margin-top:2px;">Avg Words/Passage</div>
+      </div>
+    </div>
+    ${addHtml}
+    <div style="font-size:13px;font-weight:700;color:#e8e8f0;margin-bottom:12px;">
+      Existing Passages <span class="adm-count-badge">${arr.length}</span>
+      ${isLive?'<span style="font-size:11px;color:#27ae60;margin-left:8px;">✅ Live Tests page par FREE dikhenge</span>':''}
+    </div>
+    ${listHtml}`;
+}
+function updateCharCount(key){
+  const ta=document.getElementById('newPassInput_'+key);
+  const info=document.getElementById('charInfo_'+key);
+  if(!ta||!info)return;
+  const v=ta.value;
+  info.textContent=v.length+' characters · '+v.trim().split(/\s+/).filter(Boolean).length+' words';
+}
+function admAddPassage(tab){
+  const {arr,key,isLive}=getAdmArr(tab);
+  const ta=document.getElementById('newPassInput_'+key);
+  const text=ta.value.trim();
+  if(!text||text.length<10){showAdmToast('❌ Passage too short! Minimum 10 characters likhein.','error');ta.style.borderColor='#e74c3c';setTimeout(()=>ta.style.borderColor='',2000);return;}
+  arr.push(text);ta.value='';
+  updateTabCounts();renderAdmTab(tab);
+  showAdmToast('✅ Passage #'+arr.length+' add ho gaya!');
+  if(document.getElementById('ctrlEx'))buildDd();
+}
+function admDelPassage(tab,idx){
+  if(!confirm('Is passage ko delete karein?'))return;
+  const {arr}=getAdmArr(tab);arr.splice(idx,1);
+  updateTabCounts();renderAdmTab(tab);
+  showAdmToast('🗑️ Passage delete ho gaya!');
+  if(document.getElementById('ctrlEx'))buildDd();
+}
+function admEditPassage(tab,idx){
+  const {arr,key,isHindi}=getAdmArr(tab);
+  const bodyEl=document.getElementById('ptext_'+key+'_'+idx);if(!bodyEl)return;
+  bodyEl.innerHTML=`<textarea class="adm-edit-area ${isHindi?'hindi':''}" id="editTa_${key}_${idx}">${arr[idx]}</textarea>
+    <div class="adm-edit-actions">
+      <button class="adm-btn-save" onclick="admSaveEdit(${tab},${idx})">💾 Save</button>
+      <button class="adm-btn-cancel" onclick="renderAdmTab(${tab})">Cancel</button>
+    </div>`;
+}
+function admSaveEdit(tab,idx){
+  const {arr,key}=getAdmArr(tab);
+  const ta=document.getElementById('editTa_'+key+'_'+idx);if(!ta)return;
+  const text=ta.value.trim();
+  if(!text||text.length<10){showAdmToast('❌ Passage too short!','error');return;}
+  arr[idx]=text;renderAdmTab(tab);showAdmToast('✅ Passage #'+(idx+1)+' update ho gaya!');
+  if(document.getElementById('ctrlEx'))buildDd();
+}
+function admMoveUp(tab,idx){
+  if(idx===0)return;
+  const {arr}=getAdmArr(tab);[arr[idx-1],arr[idx]]=[arr[idx],arr[idx-1]];
+  renderAdmTab(tab);showAdmToast('↑ Passage reorder ho gaya!');
+}
+function admSaveAll(){
+  updateTabCounts();renderLtUnattempted&&renderLtUnattempted();
+  showAdmToast('✅ Sabhi changes save ho gaye!');
+  if(document.getElementById('ctrlEx'))buildDd();
+}
+function admExportJSON(){
+  const data={normal:{english:PASS.english,hindi:PASS.hindi,numbers:PASS.numbers},live:{english:LIVE_PASS.english,hindi:LIVE_PASS.hindi},exportedAt:new Date().toISOString(),version:'v5'};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='apna_passages_'+Date.now()+'.json';a.click();
+  showAdmToast('✅ JSON export ho gaya!');
+}
+function showAdmToast(msg,type='success'){
+  const t=document.getElementById('admToast');
+  t.textContent=msg;t.className='adm-toast show '+(type==='error'?'error':'success');
+  setTimeout(()=>t.className='adm-toast',3200);
+}
+function escHtml(str){return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* Tutorial */
+function openProfessionalTutor(){
+  const w=window.open('','_blank');
+  if(!w){alert('Popup blocked!');return;}
+  w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>30-Day Typing Course</title><style>body{font-family:sans-serif;margin:0;display:flex;height:100vh;background:#f4f7f6;}.sb{width:250px;background:#2c3e50;color:#fff;padding:14px;overflow-y:auto;}.sb h2{color:#f0a500;font-size:15px;border-bottom:1px solid #444;padding-bottom:7px;margin-top:0;}.li{padding:9px;margin-bottom:5px;background:rgba(255,255,255,.1);border-radius:4px;cursor:pointer;font-size:11px;}.li:hover,.li.active{background:#2471a3;border-left:3px solid #f0a500;}.main{flex:1;padding:26px;display:flex;flex-direction:column;align-items:center;overflow-y:auto;}.stats{display:flex;gap:18px;margin-bottom:20px;}.sc{background:#fff;padding:12px 22px;border-radius:8px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08);}.sv{display:block;font-size:20px;font-weight:800;color:#2471a3;}.sl{font-size:10px;color:#888;text-transform:uppercase;}.tc{background:#fff;width:100%;max-width:700px;padding:28px;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.1);}.td{font-size:22px;font-family:\'Courier New\',monospace;line-height:1.8;color:#bbb;min-height:70px;}.cc{color:#27ae60;}.cw{background:#fde8e8;color:#e74c3c;}.cur{background:#f0a500;color:#000;border-radius:2px;}#it{position:absolute;opacity:0;pointer-events:none;}</style></head><body onclick="document.getElementById(\'it\').focus()"><div class="sb"><h2>📚 30-Day Course</h2><div id="ll"></div></div><div class="main"><div class="stats"><div class="sc"><span class="sv" id="wpm">0</span><span class="sl">WPM</span></div><div class="sc"><span class="sv" id="acc">100%</span><span class="sl">Accuracy</span></div><div class="sc"><span class="sv" id="tmr">00:00</span><span class="sl">Time</span></div></div><div class="tc"><div class="td" id="td">Loading...</div><input type="text" id="it" autofocus autocomplete="off"><p style="margin-top:14px;font-size:12px;color:#888;text-align:center;">💡 Home Row: ASDF (left) JKL; (right)</p></div></div><script>const L=[{t:"Day 1: Home Row",c:"asdf jkl; asdf jkl; asd fgh jkl"},{t:"Day 2: Words",c:"adds flask lads fall dads glass"},{t:"Day 3: Top Row",c:"qwer tyui qwer tyui q w e r t"},{t:"Day 4: Mix",c:"the quick brown fox jumps over"},{t:"Day 5: Capitals",c:"India USA Delhi London Paris"},{t:"Day 6: Numbers",c:"1234 5678 9012 3456 7890"},{t:"Day 7: Speed",c:"focus on accuracy first then speed"},{t:"Day 8: Sentences",c:"practice makes a man perfect in every field"},{t:"Day 9: SSC Pattern",c:"The government has taken steps to improve literacy"},{t:"Day 10: Graduate",c:"Congratulations! You completed the typing course!"}];let ci=0,tt="",st=null,mis=0,ti;const ll=document.getElementById("ll");L.forEach((l,i)=>{const d=document.createElement("div");d.className="li"+(i===0?" active":"");d.innerHTML="<b>"+(i+1)+".</b> "+l.t;d.onclick=()=>load(i);ll.appendChild(d);});function load(i){ci=i;tt="";mis=0;st=null;clearInterval(ti);document.getElementById("wpm").innerText="0";document.getElementById("acc").innerText="100%";document.getElementById("tmr").innerText="00:00";document.getElementById("it").value="";render();document.querySelectorAll(".li").forEach((el,j)=>el.className="li"+(j===i?" active":""));}function render(){const p=L[ci].c;let h="";for(let i=0;i<p.length;i++){const c=p[i];if(i<tt.length)h+=tt[i]===c?"<span class=\'cc\'>"+c+"</span>":"<span class=\'cw\'>"+c+"</span>";else if(i===tt.length)h+="<span class=\'cur\'>"+c+"</span>";else h+="<span>"+c+"</span>";}document.getElementById("td").innerHTML=h;}document.getElementById("it").addEventListener("input",e=>{if(!st){st=Date.now();ti=setInterval(()=>{let s=(Date.now()-st)/1000,m=Math.floor(s/60),sec=Math.floor(s%60);document.getElementById("tmr").innerText=(m<10?"0"+m:m)+":"+(sec<10?"0"+sec:sec);let w=Math.round((tt.length/5)/(s/60));document.getElementById("wpm").innerText=w>0?w:0;},1000);}const p=L[ci].c,inp=e.target.value;if(inp.length>tt.length&&inp[inp.length-1]!==p[tt.length])mis++;tt=inp;render();if(tt.length===p.length){clearInterval(ti);alert("Lesson Complete! 🎉");}});load(0);<\/script></body></html>');
+}
+</script>
+</body>
+</html>
